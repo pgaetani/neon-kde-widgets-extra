@@ -123,15 +123,13 @@ Item {
 
     // Slow sweeping scan band. Moved by a ~15 fps timer instead of an animation:
     // it's slow enough to look the same, and costs a quarter of the redraws.
-    Timer {
-        interval: 66
-        repeat: true
-        running: sweepArea.visible
+    readonly property int sweepTime: 6000
+    readonly property int sweepStart: Math.random() * sweepTime     // not all widgets in step
+    Beat {
+        running: sweepArea.visible && hud.host.fullShown
         onTriggered: {
-            const travel = sweepArea.height + sweepBand.height;
-            sweepBand.y += travel / (6000 / interval);
-            if (sweepBand.y > sweepArea.height)
-                sweepBand.y = -sweepBand.height;
+            const part = (Date.now() + hud.sweepStart) % hud.sweepTime / hud.sweepTime;
+            sweepBand.y = part * (sweepArea.height + sweepBand.height) - sweepBand.height;
         }
     }
     Item {

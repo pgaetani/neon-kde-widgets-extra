@@ -150,7 +150,11 @@ Item {
         metricData = data;
     }
 
-    onMetricKeysChanged: refresh()
+    onMetricKeysChanged: {
+        for (const key of Object.keys(histories).filter(k => !metricKeys.includes(k)))
+            delete histories[key];
+        refresh();
+    }
     onGraphedChanged: refresh()
 
     Timer {
@@ -163,9 +167,8 @@ Item {
 
     // Shared blink phase for the header marker and critical values
     property bool blink: false
-    Timer {
-        interval: 500
-        repeat: true
+    Beat {
+        every: 528                       // a multiple of the scan band's
         running: root.fullShown
         onTriggered: root.blink = !root.blink
     }

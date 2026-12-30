@@ -10,6 +10,44 @@ import "../../shared/ui/fit.js" as Fit
 Root {
     width: 800; height: 800
 
+    Beat { id: beat; every: 100 }
+    TestCase {
+        name: "Beat"
+        function test_untilNext_data() {
+            return [
+                { tag: "on time", now: 5000, want: 100 },
+                { tag: "a little late", now: 5010, want: 90 },
+                { tag: "very late", now: 5060, want: 40 },
+                { tag: "a little early", now: 4990, want: 110 }     // not twice for the same beat
+            ];
+        }
+        function test_untilNext(d) { compare(beat.untilNext(d.now), d.want); }
+
+        SignalSpy { id: beats; target: beat; signalName: "triggered" }
+        function test_rate() {
+            beat.start();
+            wait(1050);
+            beat.stop();
+            verify(beats.count >= 8 && beats.count <= 11, beats.count);
+        }
+    }
+
+    FakeHost { id: sweeping; sweepEnabled: true }
+    NeonFrame { id: frame; host: sweeping; width: 100; height: 100 }
+    TestCase {
+        name: "NeonFrame"
+        when: windowShown
+        function sweep() { return Array.from(frame.data).find(o => o instanceof Beat); }
+        function test_restsWhenHidden() {
+            verify(sweep().running);
+            sweeping.fullShown = false;             // the popup of a panel is closed
+            verify(!sweep().running);
+            sweeping.fullShown = true;
+            sweeping.sweepEnabled = false;
+            verify(!sweep().running);
+        }
+    }
+
     TestCase {
         name: "Order"
         function test_merge_data() {

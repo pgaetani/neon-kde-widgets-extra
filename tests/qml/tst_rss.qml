@@ -3,8 +3,8 @@
 
 import QtQuick
 import QtTest
-import "../../neon-rss/contents/ui"
-import "../../neon-rss/contents/ui/playlist.js" as Playlist
+import "../../build/neon-rss/contents/ui"
+import "../../build/neon-rss/contents/ui/playlist.js" as Playlist
 
 Root {
     width: 600; height: 200

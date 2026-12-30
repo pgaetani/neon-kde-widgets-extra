@@ -111,11 +111,16 @@ Item {
         onTriggered: strip.advance(frameTime)
     }
     // Fewer redraws than following the screen's refresh rate
-    Timer {
-        interval: 33
-        repeat: true
+    Beat {
+        property real last: 0
+        every: 33
         running: strip.moving && !strip.ticker.smooth
-        onTriggered: strip.advance(interval / 1000)
+        onRunningChanged: last = Date.now()
+        onTriggered: {
+            const now = Date.now();
+            strip.advance(Math.max(0, now - last) / 1000);
+            last = now;
+        }
     }
 
     // ---------- one at a time ----------
