@@ -21,6 +21,15 @@ PlasmoidItem {
     toolTipMainText: Plasmoid.title
     toolTipSubText: neon.summary
 
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: i18n("Open KWallet")
+            icon.name: "wallet-open"
+            visible: credentials.problem !== ""
+            onTriggered: credentials.load()
+        }
+    ]
+
     // ---------- metrics ----------
     readonly property var queries: pihole.stats?.queries
     readonly property var clients: pihole.stats?.clients
@@ -113,8 +122,8 @@ PlasmoidItem {
         id: neon
         widget: root
         title: "NET.PIHOLE"
-        offlineText: pihole.problem
-        statusText: pihole.problem ? "OFFLINE" : (!pihole.stats ? "CONNECTING…" : root.blockingOff ? "BLOCKING OFF"
+        offlineText: credentials.problem || pihole.problem
+        statusText: offlineText ? "OFFLINE" : (!pihole.stats ? "CONNECTING…" : root.blockingOff ? "BLOCKING OFF"
                     : "LIVE // " + (updateInterval / 1000).toFixed(updateInterval % 1000 ? 1 : 0) + "s")
         metricInfo: Metrics.list
         shown: ({
@@ -125,10 +134,16 @@ PlasmoidItem {
         readMetrics: root.readMetrics
     }
 
+    PiholeLogin {
+        id: credentials
+        cfg: root.cfg
+        onProblemChanged: neon.refresh()
+    }
     PiholeSource {
         id: pihole
         address: root.cfg.address
-        password: root.cfg.password
+        password: credentials.password
+        active: credentials.ready
         interval: neon.updateInterval
         wantLastBlocked: root.cfg.showStatus && root.cfg.showLastBlocked
         wantHistory: root.cfg.showHistory

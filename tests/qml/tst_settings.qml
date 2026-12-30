@@ -114,4 +114,74 @@ Item {
             verify(now[0] !== keys[0], "still first: " + now);
         }
     }
+
+    Component { id: fakeWallet; FakeWallet {} }
+    TestCase {
+        name: "PiholePassword"
+        when: windowShown
+
+        property var wallet
+        property var page
+        property var field
+        // What Plasma does with the page's settings when they're applied
+        function apply() { page.saveConfig(); }
+        function start(settings, state) {
+            wallet = createTemporaryObject(fakeWallet, root, state ?? {});
+            page = root.pageOf(this, "neon-pihole", "configMetrics", Object.assign({ cfg_address: "http://one" }, settings));
+            page.store.wallet = wallet;
+            page.store.opening = false;          // of the real one, which isn't there
+            field = root.find(page, i => i.echoMode !== undefined && i.echoMode !== TextInput.Normal && i.placeholderText !== undefined);
+            verify(field);
+        }
+        function type(text) {
+            field.forceActiveFocus();
+            tryCompare(field, "activeFocus", true);
+            field.selectAll();
+            keyClick(Qt.Key_Delete);
+            for (const c of text)
+                keyClick(c);
+        }
+
+        function test_saved() {
+            start({});
+            type("secret");
+            tryCompare(page.store, "handle", 7);
+            apply();
+            compare(wallet.entries["http://one/api"], "secret");
+            compare(page.cfg_password, "");
+            verify(page.cfg_passwordSaved > 0);
+            verify(!page.failed);
+        }
+        function test_wallet_refused() {
+            start({}, { allows: false });
+            type("secret");
+            tryCompare(page.store, "refused", true);
+            apply();
+            verify(page.failed);
+            compare(page.cfg_password, "");      // not in the settings without asking
+            compare(page.cfg_passwordSaved, 0);
+        }
+        function test_in_settings() {
+            start({ cfg_passwordInSettings: true });
+            type("secret");
+            apply();
+            compare(page.cfg_password, "secret");
+            compare(wallet.calls, []);
+        }
+        function test_untouched() {
+            start({ cfg_passwordSaved: 5 }, { entries: { "http://one/api": "secret" } });
+            apply();
+            compare(page.cfg_passwordSaved, 5);
+            compare(wallet.entries["http://one/api"], "secret");
+        }
+        function test_removed() {
+            start({ cfg_passwordSaved: 5 }, { entries: { "http://one/api": "secret" } });
+            type("x");
+            tryCompare(page.store, "handle", 7);
+            keyClick(Qt.Key_Backspace);
+            apply();
+            compare(page.cfg_passwordSaved, 0);
+            compare(Object.keys(wallet.entries), []);
+        }
+    }
 }

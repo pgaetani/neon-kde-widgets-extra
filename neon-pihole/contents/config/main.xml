@@ -16,7 +16,14 @@
         <entry name="address" type="String">
             <default>http://pi.hole</default>
         </entry>
-        <!-- stored as plain text in Plasma's config file: meant for an app password -->
+        <!-- when a password was put in KWallet (seconds since 1970), 0 = there is none -->
+        <entry name="passwordSaved" type="Int">
+            <default>0</default>
+        </entry>
+        <!-- instead of KWallet, only if the user chose that: plain text in Plasma's config file -->
+        <entry name="passwordInSettings" type="Bool">
+            <default>false</default>
+        </entry>
         <entry name="password" type="String">
             <default></default>
         </entry>

@@ -39,8 +39,10 @@ QtObject { readonly property string pihole: \"http://127.0.0.1:$(cat "$work/port
     input=tests/qml
     [ -z "$name" ] || input=tests/qml/tst_$name.qml
     # Fixed locale and time zone, so that the results don't depend on the system
-    # and a proxy that doesn't exist, so that nothing reaches the internet
+    # and a proxy and a D-Bus that don't exist, so that nothing reaches the internet, or
+    # KWallet and the rest of your desktop
     http_proxy=${NEON_TEST_PROXY:=http://127.0.0.1:9} https_proxy=$NEON_TEST_PROXY no_proxy=127.0.0.1 \
+        DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent \
         QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software LC_ALL=C.UTF-8 TZ=UTC QML_DISABLE_DISK_CACHE=1 \
         "$(qt6_tool qmltestrunner)" -input "$input" -import "$work" > "$work/log" 2>&1 || failed=1
     grep -vE '^(PASS |\*{9}|Config:)' "$work/log" || true

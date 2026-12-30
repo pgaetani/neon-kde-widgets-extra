@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
+import "pihole.js" as Pihole
 
 // Polls a Pi-hole v6 over its REST API (documented at http://pi.hole/api/docs).
 // Pi-hole allows few parallel sessions, so one login is kept and reused.
@@ -9,6 +10,7 @@ Item {
     id: source
 
     property string address              // "pi.hole", "https://dns.example:8443"...
+    property bool active: true           // false while the password isn't known yet
     property string password             // empty if the Pi-hole has none
     property int interval: 5000          // ms
     property bool wantLastBlocked: true
@@ -24,12 +26,7 @@ Item {
 
     signal updated()
 
-    readonly property string api: {
-        let a = address.trim().replace(/\/+$/, "").replace(/\/(admin|api)$/, "");
-        if (a && !/^https?:\/\//i.test(a))
-            a = "http://" + a;
-        return a ? a + "/api" : "";
-    }
+    readonly property string api: Pihole.apiOf(address)
 
     property string sid: ""
     property bool loggedIn: false
@@ -63,7 +60,7 @@ Item {
     }
 
     function poll() {
-        if (busy || Date.now() < retryAt)
+        if (!active || busy || Date.now() < retryAt)
             return;
         if (!api) {
             fail("NO_ADDRESS", 0);
@@ -213,6 +210,7 @@ Item {
     // so callLater merges them into one login. It also covers the first start.
     onApiChanged: Qt.callLater(reconnect)
     onPasswordChanged: Qt.callLater(reconnect)
+    onActiveChanged: Qt.callLater(reconnect)
     Component.onDestruction: { abortAll(); logout(); }
 
     Timer {
