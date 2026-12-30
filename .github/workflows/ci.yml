@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+  schedule:
+    # Monthly, to notice when a new Plasma version breaks something
+    - cron: "17 5 1 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    name: Scripts and licences
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Lint
+        run: tests/lint.sh
+
+  test:
+    name: Plasma on ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Arch
+            image: archlinux:base
+            git: pacman -Syu --noconfirm git
+          - name: Debian 13
+            image: debian:13
+            git: apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+    container: ${{ matrix.image }}
+    steps:
+      # Without git, checkout only downloads the files, and the tests ask git for them
+      - name: Install git
+        run: ${{ matrix.git }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Plasma
+        run: |
+          tests/install-deps.sh
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Tests
+        run: tests/run.sh
+      - name: Load every widget
+        run: tests/smoke.sh
