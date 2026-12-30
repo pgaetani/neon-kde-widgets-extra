@@ -60,6 +60,41 @@ class Parsing(unittest.TestCase):
             with self.subTest(text), self.assertRaisesRegex(fetch.FeedError, "NOT_A_FEED"):
                 titles(text)
 
+    def test_entities(self):
+        """An entity that refers to others can expand to gigabytes, in whatever encoding it comes."""
+        for encoding in ("utf-8", "utf-16", "utf-16-le", "utf-16-be", "utf-32"):
+            for body in ("&b;", "&b; &nbsp;", "x"):       # &nbsp; needs the repairing second try
+                with self.subTest(encoding=encoding, body=body), self.assertRaisesRegex(fetch.FeedError, "NOT_A_FEED"):
+                    titles(('<!DOCTYPE r [<!ENTITY a "aaaa"><!ENTITY b "&a;&a;&a;">]>'
+                            f"<rss><item><title>{body}</title></item></rss>").encode(encoding))
+
+    def test_doctype_alone_is_fine(self):
+        self.assertEqual(titles('<!DOCTYPE rss PUBLIC "-//Netscape//DTD RSS 0.91//EN" "http://example.org/rss.dtd">'
+                                "<rss><item><title>x</title></item></rss>"), ["x"])
+
+    def test_hostile_sizes(self):
+        """Each of these took seconds to hours, or gigabytes, for a feed that's small enough to accept."""
+        million = 1_000_000
+        for name, body in {"open CDATA": "<rss>&" + "<![CDATA[" * million, "closed CDATA": "<![CDATA[]]>&" * (million // 2),
+                           "nested": "<a>" * million, "many": "<rss>" + "<a/>" * million + "</rss>",
+                           "ampersands": "&" * (4 * million), "names": "&" + "a" * (4 * million),
+                           "nested items": "<rss>" + "<item><description>" * million,
+                           "tags in title": "<rss><item><title>" + "&lt;a" * million + "</title></item></rss>",
+                           "half entities": "<rss><item><title>" + "&amp;amp" * million + "</title></item></rss>"}.items():
+            with self.subTest(name):
+                start = time.monotonic()
+                try:
+                    titles(body)
+                except fetch.FeedError as error:
+                    self.assertIn(str(error), ("NOT_A_FEED", "TOO_BIG"))
+                self.assertLess(time.monotonic() - start, 10)
+
+    def test_cdata_is_left_alone(self):
+        repair = str.upper
+        for text, want in (("a<![CDATA[b]]>c", "A<![CDATA[b]]>C"), ("a<![CDATA[b", "A<![CDATA[B"), ("ab", "AB"), ("", ""),
+                           ("<![CDATA[a]]><![CDATA[b]]>c", "<![CDATA[a]]><![CDATA[b]]>C")):
+            self.assertEqual(fetch.outside_cdata(text, repair), want)
+
     def test_only_web_links(self):
         for link in ("javascript:alert(1)", "file:///etc/passwd", "data:text/html,x", "smb://host/x", "http://[bad"):
             with self.subTest(link):
@@ -83,9 +118,10 @@ class Downloading(unittest.TestCase):
         bomb = gzip.compress(b"\0" * (fetch.MAX_BYTES + 10))
         pages = {"/rss": (200, {}, RSS.encode()), "/gzip": (200, {"Content-Encoding": "gzip"}, gzip.compress(ATOM.encode())),
                  "/bomb": (200, {}, bomb), "/big": (200, {}, b" " * (fetch.MAX_BYTES + 10)), "/empty": (200, {}, b"<rss/>"),
-                 "/moved": (302, {"Location": "/rss"}, b""), "/file": (302, {"Location": "file:///etc/passwd"}, b"")}
+                 "/moved": (302, {"Location": "/rss"}, b""), "/file": (302, {"Location": "file:///etc/passwd"}, b""),
+                 "/ftp": (302, {"Location": "ftp://127.0.0.1:1/x"}, b"")}
         want = {"/rss": "", "/gzip": "", "/bomb": "TOO_BIG", "/big": "TOO_BIG", "/empty": "EMPTY_FEED", "/moved": "",
-                "/file": "HTTP_302", "/none": "HTTP_404"}
+                "/file": "HTTP_302", "/ftp": "BAD_ADDRESS", "/none": "HTTP_404"}
         with Server(pages) as server:
             urls = [server.url + path for path in want] + ["file:///etc/passwd", "http://127.0.0.1:1/"]
             out = subprocess.run([sys.executable, "-I", ROOT / SCRIPT, "5", *urls],

@@ -115,6 +115,7 @@ NeonConfigPage {
                 QQC2.Label {
                     Layout.fillWidth: true
                     text: page.describe(entry.base, entry.quote)
+                    textFormat: Text.PlainText
                     elide: Text.ElideRight
                     opacity: 0.8
                 }

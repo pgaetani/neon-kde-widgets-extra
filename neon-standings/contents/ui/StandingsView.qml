@@ -151,6 +151,7 @@ Item {
         id: arrow
         property int step
         text: step < 0 ? "◀" : "▶"
+        textFormat: Text.PlainText
         font.pixelSize: full.textSize
         color: full.host.accent
         opacity: arrowHover.hovered ? 1 : 0.6
@@ -188,6 +189,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 text: i18n("CONNECTING…")
+                textFormat: Text.PlainText
                 font.family: full.host.fontFamily
                 font.pixelSize: full.u * 1.35
                 color: full.host.accent

@@ -4,7 +4,7 @@
 
 """Run cava and pass its bars on to the widget over a local WebSocket.
 
-    stream.py --port N --token T [--bands N] [--fps N] ...
+    NEON_TOKEN=T stream.py --port N [--bands N] [--fps N] ...
 
 Plasma can only read a command's output once it has ended, so this keeps cava
 running and sends every new frame to the socket the widget listens on. It ends,
@@ -37,7 +37,6 @@ SLEEP_AFTER = 5                 # seconds of silence until cava stops working
 def arguments():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, required=True)
-    parser.add_argument("--token", required=True)
     parser.add_argument("--source", default="")         # "" = whatever is playing
     parser.add_argument("--bands", type=int, default=40)
     parser.add_argument("--fps", type=int, default=60)
@@ -181,7 +180,7 @@ def main():
     cava = None
     try:
         with connect(args.port) as sock:
-            send(sock, args.token)
+            send(sock, os.environ.pop("NEON_TOKEN", ""))    # the widget only listens to its own script
             cava = start_cava(args)
             return forward(sock, cava, args.bands)
     except FileNotFoundError:

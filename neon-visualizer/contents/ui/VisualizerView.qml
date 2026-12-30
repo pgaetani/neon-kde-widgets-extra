@@ -105,6 +105,7 @@ Item {
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1             // three equal parts
                             text: modelData
+                            textFormat: Text.PlainText
                             horizontalAlignment: [Text.AlignLeft, Text.AlignHCenter, Text.AlignRight][index]
                             font.family: full.host.fontFamily
                             font.pixelSize: full.u * 0.7

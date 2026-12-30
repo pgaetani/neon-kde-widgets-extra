@@ -19,6 +19,7 @@ import html
 import json
 import os
 import re
+import resource
 import socket
 import ssl
 import sys
@@ -31,10 +32,14 @@ import zlib
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree
+from xml.parsers import expat
 
 DEADLINE = 15                   # seconds for everything together
 SOCKET_TIMEOUT = 10             # seconds without any data
 MAX_BYTES = 8 * 1024 * 1024     # per feed, also after decompression
+MAX_ELEMENTS = 200_000          # per feed: each takes far more memory than its few bytes of XML
+MAX_DEPTH = 100
+MAX_MEMORY = 1536 * 1024 * 1024 # for the process, if something else gets out of hand
 MAX_TITLE = 300                 # characters
 PARALLEL = 8
 
@@ -47,6 +52,15 @@ class FeedError(Exception):
     """Its text is the reason shown in the widget."""
 
 
+class WebOnly(urllib.request.HTTPRedirectHandler):
+    """Follows redirects, but not to ftp:, which urllib allows as well."""
+
+    def redirect_request(self, request, reply, code, message, headers, url):
+        if not re.match(r"https?://", url, re.I):
+            raise FeedError("BAD_ADDRESS")
+        return super().redirect_request(request, reply, code, message, headers, url)
+
+
 def download(url):
     if not re.match(r"https?://", url, re.I):
         raise FeedError("BAD_ADDRESS")
@@ -56,7 +70,7 @@ def download(url):
         "Accept-Encoding": "gzip",
     })
     chunks, size = [], 0
-    with urllib.request.urlopen(request, timeout=SOCKET_TIMEOUT) as reply:
+    with urllib.request.build_opener(WebOnly).open(request, timeout=SOCKET_TIMEOUT) as reply:
         while chunk := reply.read(65536):
             size += len(chunk)
             if size > MAX_BYTES:
@@ -72,13 +86,55 @@ def download(url):
     return data, final_url
 
 
-def parse_xml(data):
-    # No feed needs its own entities, and they can expand to gigabytes
-    if b"<!ENTITY" in data:
+def build_tree(data):
+    """Parse XML that can't be trusted: like ElementTree.fromstring, but with limits."""
+    builder = ElementTree.TreeBuilder()
+    parser = expat.ParserCreate(namespace_separator="}")
+    parser.buffer_text = True
+    depth = count = 0
+
+    def name(tag):
+        return "{" + tag if "}" in tag else tag
+
+    def start(tag, attributes):
+        nonlocal depth, count
+        depth += 1
+        count += 1
+        if depth > MAX_DEPTH or count > MAX_ELEMENTS:
+            raise FeedError("TOO_BIG")
+        builder.start(name(tag), {name(k): v for k, v in attributes.items()})
+
+    def end(tag):
+        nonlocal depth
+        depth -= 1
+        builder.end(name(tag))
+
+    # No feed needs its own entities, and they can expand to gigabytes. The parser reports
+    # them whatever the encoding, unlike a search through the bytes.
+    def entity(*_):
         raise FeedError("NOT_A_FEED")
+
+    parser.StartElementHandler = start
+    parser.EndElementHandler = end
+    parser.CharacterDataHandler = builder.data
+    parser.EntityDeclHandler = entity
+    parser.Parse(data, True)
+    return builder.close()
+
+
+def outside_cdata(text, repair):
+    """Apply repair() to the text, except to CDATA, which isn't parsed."""
+    parts, at = [], 0
+    while (start := text.find("<![CDATA[", at)) >= 0 and (end := text.find("]]>", start)) >= 0:
+        parts += [repair(text[at:start]), text[start:end + 3]]
+        at = end + 3
+    return "".join([*parts, repair(text[at:])])
+
+
+def parse_xml(data):
     try:
-        return ElementTree.fromstring(data.strip())  # noqa: S314 (entities are refused above)
-    except (ElementTree.ParseError, ValueError, LookupError):
+        return build_tree(data.strip())
+    except (expat.ExpatError, ValueError, LookupError):
         pass
     # Second try, repairing what real feeds get wrong: HTML entities, stray "&",
     # control characters, and encodings the XML parser doesn't know
@@ -97,12 +153,10 @@ def parse_xml(data):
         if name in XML_ENTITIES:
             return match.group(0)
         return html.escape(html.unescape(match.group(0)))
-    # Text in CDATA isn't parsed, so leave it as it is
-    parts = re.split(r"(<!\[CDATA\[.*?\]\]>)", text, flags=re.S)
-    parts[::2] = [re.sub(r"&(?!#)(?:(\w+);)?", entity, part) for part in parts[::2]]
+    text = outside_cdata(text, lambda part: re.sub(r"&(?!#)(?:(\w+);)?", entity, part))
     try:
-        return ElementTree.fromstring("".join(parts).strip())  # noqa: S314
-    except (ElementTree.ParseError, ValueError):
+        return build_tree(text.strip())
+    except (expat.ExpatError, ValueError):
         raise FeedError("NOT_A_FEED") from None
 
 
@@ -183,6 +237,8 @@ def parse_feed(data, base, limit):
 def error_name(error):
     if isinstance(error, FeedError):
         return str(error)
+    if isinstance(error, MemoryError):
+        return "TOO_BIG"
     if isinstance(error, urllib.error.HTTPError):
         return f"HTTP_{error.code}"
     reason = getattr(error, "reason", error)
@@ -198,6 +254,7 @@ def error_name(error):
 
 
 def main():
+    resource.setrlimit(resource.RLIMIT_DATA, (MAX_MEMORY, MAX_MEMORY))
     limit = max(1, int(sys.argv[1]))
     urls = sys.argv[2:]
     results = [{"url": url, "title": "", "error": "TIMEOUT", "items": []} for url in urls]

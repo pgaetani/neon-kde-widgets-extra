@@ -43,6 +43,7 @@ ColumnLayout {
         Text {
             id: labelText
             text: row.label
+            textFormat: Text.PlainText
             font.family: row.fontFamily
             font.bold: true
             font.pixelSize: Math.max(row.minText, row.u * 0.85)
@@ -59,6 +60,7 @@ ColumnLayout {
             Layout.preferredWidth: 1
             Layout.maximumHeight: labelText.implicitHeight
             text: row.detailText
+            textFormat: Text.PlainText
             font.family: row.fontFamily
             font.features: { "tnum": 1 }
             font.pixelSize: Math.max(row.minText, row.u * 0.78)
@@ -71,6 +73,7 @@ ColumnLayout {
         }
         Text {
             text: row.valueText
+            textFormat: Text.PlainText
             font.family: row.fontFamily
             font.bold: true
             font.features: { "tnum": 1 }

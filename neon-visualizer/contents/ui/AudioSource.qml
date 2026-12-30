@@ -36,11 +36,12 @@ Item {
     function quote(text) { return "'" + String(text).replace(/'/g, "'\\''") + "'"; }
 
     function start() {
-        if (!socket || socket.port <= 0)
+        if (!socket)
             return;
-        socket.disconnectPeer();
-        socket.token = Array.from({ length: 4 }, () => Math.random().toString(36).slice(2)).join("");
-        command = "exec python3 -I " + quote(script) + " --port=" + socket.port + " --token=" + socket.token + " " + options;
+        const token = Array.from({ length: 4 }, () => Math.random().toString(36).slice(2)).join("");
+        socket.expect(token);
+        // Everyone on this computer can see the arguments of a program, but not its environment
+        command = "NEON_TOKEN=" + token + " exec python3 -I " + quote(script) + " --port=" + socket.port + " " + options;
         runner.connectSource(command);
     }
 
@@ -80,7 +81,6 @@ Item {
     }
     Connections {
         target: audio.socket
-        function onPortChanged() { settle.restart(); }
         function onFrame(message) {
             const parts = message.split("|").map(p => p.split(" ").map(v => v / 1000));
             audio.values = parts[0];

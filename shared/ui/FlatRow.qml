@@ -96,6 +96,7 @@ RowLayout {
             width: Math.min(implicitWidth, row.appliedLabelWidth)
             elide: Text.ElideRight
             text: row.label
+            textFormat: Text.PlainText
             font.family: row.fontFamily
             font.bold: true
             font.pixelSize: row.u * 0.85
@@ -109,6 +110,7 @@ RowLayout {
             width: Math.min(implicitWidth, row.appliedLabelWidth)
             elide: Text.ElideRight
             text: row.subText
+            textFormat: Text.PlainText
             font.family: row.fontFamily
             font.pixelSize: row.u * 0.6
             color: row.alpha(row.primary, 0.65)
@@ -119,6 +121,7 @@ RowLayout {
         Layout.preferredWidth: row.u
         Layout.minimumWidth: row.u
         text: "·".repeat(80)
+        textFormat: Text.PlainText
         clip: true
         font.family: row.fontFamily
         font.pixelSize: row.u * 0.78
@@ -169,6 +172,7 @@ RowLayout {
                     id: positionText
                     anchors.centerIn: parent
                     text: position.modelData
+                    textFormat: Text.PlainText
                     font.family: row.fontFamily
                     font.bold: true
                     font.pixelSize: row.u * 0.9
@@ -209,6 +213,7 @@ RowLayout {
                 Text {
                     anchors.centerIn: parent
                     text: cell.modelData
+                    textFormat: Text.PlainText
                     font.family: row.fontFamily
                     font.bold: true
                     font.pixelSize: row.u * 1.05
@@ -246,6 +251,7 @@ RowLayout {
             id: plateText
             anchors.centerIn: parent
             text: row.valueText
+            textFormat: Text.PlainText
             font.family: row.fontFamily
             font.bold: true
             font.pixelSize: row.u * 1.1
@@ -259,6 +265,7 @@ RowLayout {
         id: plainValue
         visible: !row.isSwitch && !row.isCells && !row.isPlate
         text: row.valueText
+        textFormat: Text.PlainText
         font.family: row.fontFamily
         font.bold: true
         font.features: { "tnum": 1 }

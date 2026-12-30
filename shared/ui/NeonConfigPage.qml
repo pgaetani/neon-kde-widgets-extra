@@ -22,6 +22,10 @@ KCM.SimpleKCM {
         base["cfg_" + k + "Default"] === undefined
         || String(base["cfg_" + k]) === String(base["cfg_" + k + "Default"]))
 
+    // For names from outside in lists and buttons, which show HTML as such: a name with an
+    // <img> in it would load that from anywhere. Labels use textFormat: Text.PlainText.
+    function plain(text) { return String(text).replace(/</g, "‹"); }
+
     function resetToDefaults() {
         for (const k of settingKeys) {
             const d = base["cfg_" + k + "Default"];

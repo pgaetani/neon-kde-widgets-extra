@@ -160,6 +160,52 @@ class Settings(unittest.TestCase):
                 self.assertEqual(own[key][2:], reference[key][2:], f"{widget.name} {key}")
 
 
+def items(text, kind):
+    """The QML of every item of this kind, a regular expression."""
+    for match in re.finditer(rf"(?<![\w.])(?:{kind})\s*\{{", text):
+        end, depth = match.end(), 1
+        while depth:
+            depth += {"{": 1, "}": -1}.get(text[end], 0)
+            end += 1
+        yield text[match.start():end]
+
+
+class OutsideText(unittest.TestCase):
+    """Qt shows a text that looks like HTML as such, and loads the images in it from anywhere.
+    Names of stocks, stops, teams and headlines come from the internet."""
+
+    # Read by a person: numbers, or escaped
+    REVIEWED = re.compile(r'pair\.unit|entry\.address\.trim|i18n\(Metrics|i18n\("%1%", Math'
+                          r'|twoColors \? "<font color=\\"" \+ row\.trendColor \+ "\\">" \+ escaped\(')
+    FIXED = re.compile(r'(?:i18nc?\((?:[^()"]|"[^"]*")*\)|"[^"]*")(?: \})?$')
+
+    def test_plain_text(self):
+        count = 0
+        for file in [*SHARED.glob("*.qml"), *ROOT.glob("*/contents/ui/*.qml")]:
+            text = file.read_text()
+            for item in items(text, r"Text|QQC2\.Label|component Label: Text|PlasmaCore\.ToolTipArea"):
+                shown = re.search(r"\btext: (.*)", item)
+                if shown and self.REVIEWED.match(shown[1]):
+                    continue
+                if item.startswith("QQC2.Label") and (not shown or self.FIXED.match(shown[1])):
+                    continue
+                count += 1
+                with self.subTest(file=file.name, item=shown and shown[1]):
+                    self.assertIn("textFormat: Text.PlainText", item)
+        self.assertGreater(count, 40)
+
+    def test_controls(self):
+        """Buttons and lists can't be told to show plain text: NeonConfigPage.plain() takes care of it."""
+        ours = re.compile(r"i18n\(|leagues\.|page\.(plain|choices|modeNames)"
+                          r"|\w*(presets|choices|ranges|periods|keys)\b", re.I)
+        for file in [*SHARED.glob("config*.qml"), *ROOT.glob("neon-*/contents/ui/config*.qml")]:
+            text = file.read_text()
+            for item in items(text, r"QQC2\.(?:ItemDelegate|ComboBox|Button|ToolButton|CheckBox|RadioButton)"):
+                shown = re.search(r"\b(?:text|model): (.*)", item)
+                with self.subTest(file=file.name, item=shown and shown[1]):
+                    self.assertTrue(shown is None or ours.search(shown[1]), "can this come from outside?")
+
+
 class Privacy(unittest.TestCase):
     """The repository is public: nothing in it may describe the system it was made on."""
 

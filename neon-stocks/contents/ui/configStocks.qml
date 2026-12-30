@@ -137,6 +137,7 @@ NeonConfigPage {
         QQC2.Label {
             visible: text !== ""
             text: page.searchNote
+            textFormat: Text.PlainText
             opacity: 0.8
         }
         Repeater {
@@ -145,8 +146,8 @@ NeonConfigPage {
                 required property var modelData
                 Layout.fillWidth: true
                 icon.name: "list-add"
-                text: (modelData.longname ?? modelData.shortname ?? modelData.symbol) + "  ("
-                      + [modelData.symbol, modelData.exchDisp, modelData.typeDisp].filter(t => t).join(" · ") + ")"
+                text: page.plain((modelData.longname ?? modelData.shortname ?? modelData.symbol) + "  ("
+                      + [modelData.symbol, modelData.exchDisp, modelData.typeDisp].filter(t => t).join(" · ") + ")")
                 onClicked: page.add(modelData)
             }
         }
@@ -174,6 +175,7 @@ NeonConfigPage {
                 QQC2.Label {
                     Layout.preferredWidth: Kirigami.Units.gridUnit * 7
                     text: entry.symbol
+                    textFormat: Text.PlainText
                     font.bold: true
                     elide: Text.ElideRight
                 }

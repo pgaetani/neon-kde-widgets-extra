@@ -381,6 +381,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 text: i18n("NOTHING SELECTED") + "\n// " + i18n("CONFIGURE WIDGET")
+                textFormat: Text.PlainText
                 font.family: full.host.fontFamily
                 font.pixelSize: full.textSize(0.9)
                 color: full.host.accent

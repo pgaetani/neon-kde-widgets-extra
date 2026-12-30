@@ -17,7 +17,7 @@ SOURCES = [f for folder in [*WIDGETS, ROOT / "shared"] for f in sorted(folder.rg
            if f.suffix in (".py", ".js", ".qml")]
 # Words in the same form as the codes, but never on screen as a problem
 NO_PROBLEMS = {"HIGHSPEED_RAIL", "NIGHT_RAIL", "REGIONAL_RAIL", "LONG_DISTANCE",    # Transitous
-               "LC_ALL", "XDG_STATE_HOME", "PIPEWIRE_PROPS",                        # environment
+               "LC_ALL", "XDG_STATE_HOME", "PIPEWIRE_PROPS", "NEON_TOKEN",          # environment
                "NO_HISTORY"}                                                        # has a text of its own
 
 

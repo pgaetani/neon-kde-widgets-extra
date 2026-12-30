@@ -57,9 +57,18 @@ class Unknown(Exception):
 
 # ---------- checks: return the response time in ms ----------
 
+class WebOnly(urllib.request.HTTPRedirectHandler):
+    """Follows redirects, but not to ftp:, which urllib allows as well."""
+
+    def redirect_request(self, request, reply, code, message, headers, url):
+        if not re.match(r"https?://", url, re.I):
+            raise Down("BAD_REPLY")
+        return super().redirect_request(request, reply, code, message, headers, url)
+
+
 def check_http(url, timeout, context):
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Cache-Control": "no-cache"})
-    opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=context))
+    opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=context), WebOnly)
     start = time.monotonic()
     try:
         # Returns once the headers are in; the page itself isn't needed

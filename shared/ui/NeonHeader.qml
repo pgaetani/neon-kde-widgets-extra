@@ -47,6 +47,7 @@ ColumnLayout {
         }
         Text {
             text: header.status
+            textFormat: Text.PlainText
             font.family: header.host.fontFamily
             font.pixelSize: header.size * 0.85
             color: header.host.accent

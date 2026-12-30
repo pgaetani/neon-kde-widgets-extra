@@ -219,6 +219,7 @@ Item {
                     visible: strip.scrolling
                     anchors.baseline: title.baseline
                     text: "//"
+                    textFormat: Text.PlainText
                     renderType: Text.QtRendering
                     font.family: strip.host.fontFamily
                     font.pixelSize: Math.max(1, strip.pixelSize)

@@ -82,6 +82,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 text: i18n("CONNECTING…")
+                textFormat: Text.PlainText
                 font.family: full.host.fontFamily
                 font.pixelSize: full.u * full.tickerK
                 color: full.host.accent
@@ -155,6 +156,7 @@ Item {
                             visible: full.ticker.showAge
                             Layout.minimumWidth: full.u * 1.8
                             text: Playlist.age(line.modelData.time, full.ticker.now)
+                            textFormat: Text.PlainText
                             horizontalAlignment: Text.AlignRight
                             font.family: full.host.fontFamily
                             font.pixelSize: full.u * 0.75

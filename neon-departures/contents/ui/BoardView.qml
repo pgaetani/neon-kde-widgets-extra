@@ -168,6 +168,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 text: full.board.waiting ? i18n("CONNECTING…") : i18n("NO DEPARTURES")
+                textFormat: Text.PlainText
                 font.family: full.host.fontFamily
                 font.pixelSize: full.u * 1.35
                 color: full.host.accent

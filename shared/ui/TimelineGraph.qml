@@ -30,12 +30,14 @@ ColumnLayout {
         Text {
             Layout.fillWidth: true
             text: "T-" + timeline.hours + "H // " + timeline.lineTitle
+            textFormat: Text.PlainText
             font.family: timeline.fontFamily
             font.pixelSize: timeline.u * 0.7
             color: Qt.rgba(timeline.primary.r, timeline.primary.g, timeline.primary.b, 0.85)
         }
         Text {
             text: timeline.barTitle
+            textFormat: Text.PlainText
             font.family: timeline.fontFamily
             font.pixelSize: timeline.u * 0.7
             color: Qt.rgba(timeline.accent.r, timeline.accent.g, timeline.accent.b, 0.85)

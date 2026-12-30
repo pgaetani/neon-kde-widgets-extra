@@ -41,6 +41,7 @@ RowLayout {
     Text {
         Layout.preferredWidth: dense.u * (dense.hasTrend ? 4.4 : 3.6)
         text: dense.label
+        textFormat: Text.PlainText
         elide: Text.ElideRight
         font.family: dense.fontFamily
         font.bold: true
@@ -53,6 +54,7 @@ RowLayout {
         Layout.fillWidth: true
         Layout.preferredWidth: 1
         text: "·".repeat(80)
+        textFormat: Text.PlainText
         clip: true
         font.family: dense.fontFamily
         font.pixelSize: dense.u * 0.75
@@ -72,6 +74,7 @@ RowLayout {
         visible: dense.hasTrend
         Layout.preferredWidth: dense.u * 3.5
         text: dense.trendText
+        textFormat: Text.PlainText
         horizontalAlignment: Text.AlignRight
         fontSizeMode: Text.HorizontalFit
         minimumPixelSize: Math.max(6, font.pixelSize * 0.6)
@@ -82,6 +85,7 @@ RowLayout {
     Text {
         Layout.preferredWidth: dense.u * 4.6
         text: dense.valueText
+        textFormat: Text.PlainText
         horizontalAlignment: Text.AlignRight
         fontSizeMode: Text.HorizontalFit
         minimumPixelSize: Math.max(6, font.pixelSize * 0.6)

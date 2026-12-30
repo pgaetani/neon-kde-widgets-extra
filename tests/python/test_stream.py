@@ -60,8 +60,9 @@ class Stream(unittest.TestCase):
             with open(path, "w") as file:
                 file.write("#!/bin/sh\n" + cava)
             os.chmod(path, 0o755)
-        process = subprocess.Popen([sys.executable, "-I", ROOT / SCRIPT, f"--port={self.widget.port}", "--token=abc", *args],
-                                   env={**os.environ, "PATH": self.bin + (":/usr/bin:/bin" if cava else "")})
+        process = subprocess.Popen([sys.executable, "-I", ROOT / SCRIPT, f"--port={self.widget.port}", *args],
+                                   env={**os.environ, "NEON_TOKEN": "abc",
+                                        "PATH": self.bin + (":/usr/bin:/bin" if cava else "")})
         self.addCleanup(process.wait)
         self.addCleanup(process.kill)
         return process
@@ -73,6 +74,17 @@ class Stream(unittest.TestCase):
         self.assertEqual(self.widget.read(), "0 500 1000 1000|0 500 1000 1000")
         self.widget.close()
         self.assertEqual(process.wait(5), 0)
+
+    def test_token_stays_private(self):
+        process = self.start('echo "$NEON_TOKEN;1;"; sleep 5', "--bands=2")
+        self.widget.accept()
+        self.assertEqual(self.widget.read(), "abc")
+        with open(f"/proc/{process.pid}/cmdline") as arguments:
+            self.assertNotIn("abc", arguments.read())
+        # Had cava got it too, its first line wouldn't be two numbers
+        self.widget.peer.settimeout(1)
+        with self.assertRaises(TimeoutError):
+            self.widget.read()
 
     def test_many_bands_need_a_longer_header(self):
         self.start("while :; do echo '" + "1000;" * 128 + "'; sleep 0.05; done", "--bands=128")

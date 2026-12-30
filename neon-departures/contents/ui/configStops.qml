@@ -126,6 +126,7 @@ NeonConfigPage {
         QQC2.Label {
             visible: text !== ""
             text: page.searchNote
+            textFormat: Text.PlainText
             opacity: 0.8
         }
         Repeater {
@@ -135,7 +136,7 @@ NeonConfigPage {
                 required property var modelData
                 Layout.fillWidth: true
                 icon.name: "list-add"
-                text: modelData.name + "  (" + page.describe(modelData) + ")"
+                text: page.plain(modelData.name + "  (" + page.describe(modelData) + ")")
                 onClicked: page.add(modelData)
             }
         }

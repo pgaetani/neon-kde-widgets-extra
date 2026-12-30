@@ -126,7 +126,7 @@ NeonConfigPage {
             readonly property int chosen: page.teams.findIndex(t => t.id === page.cfg_team)
             Kirigami.FormData.label: i18n("Follow a team:")
             Layout.fillWidth: true
-            model: page.teams.map(t => t.name)
+            model: page.teams.map(t => page.plain(t.name))
             currentIndex: chosen
             onModelChanged: currentIndex = Qt.binding(() => chosen)
             onActivated: index => {
@@ -139,6 +139,7 @@ NeonConfigPage {
         QQC2.Label {
             visible: text !== ""
             text: page.note
+            textFormat: Text.PlainText
             opacity: 0.8
         }
         QQC2.ComboBox {
@@ -146,7 +147,7 @@ NeonConfigPage {
             Kirigami.FormData.label: i18n("Group:")
             Layout.fillWidth: true
             visible: page.groups.length > 2
-            model: page.groups.map(g => g.name)
+            model: page.groups.map(g => page.plain(g.name))
             currentIndex: chosen
             onModelChanged: currentIndex = Qt.binding(() => chosen)
             onActivated: index => {

@@ -22,11 +22,12 @@ CONTEXT = ssl.create_default_context()
 class Checks(unittest.TestCase):
     def test_http(self):
         with Server({"/ok": (200, {}, b"x"), "/login": (401, {}, b""), "/forbidden": (403, {}, b""),
-                     "/broken": (500, {}, b""), "/moved": (302, {"Location": "/ok"}, b"")}) as server:
+                     "/broken": (500, {}, b""), "/moved": (302, {"Location": "/ok"}, b""),
+                     "/ftp": (302, {"Location": "ftp://127.0.0.1:1/"}, b"")}) as server:
             for path in ("/ok", "/login", "/forbidden", "/moved"):
                 with self.subTest(path):
                     self.assertGreater(check.check(server.url + path, 5, CONTEXT), 0)
-            for path, reason in (("/broken", "HTTP_500"), ("/none", "HTTP_404")):
+            for path, reason in (("/broken", "HTTP_500"), ("/none", "HTTP_404"), ("/ftp", "BAD_REPLY")):
                 with self.subTest(path), self.assertRaisesRegex(check.Down, reason):
                     check.check(server.url + path, 5, CONTEXT)
             self.assertGreater(check.check(f"tcp://127.0.0.1:{server.port}", 5, CONTEXT), 0)

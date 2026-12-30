@@ -45,7 +45,7 @@ NeonConfigPage {
     readonly property var choices: {
         const list = [{ name: "", text: i18n("Whatever is playing (default output)") }].concat(devices);
         if (!list.some(d => d.name === cfg_source))
-            list.push({ name: cfg_source, text: i18n("%1 (not connected)", cfg_source) });
+            list.push({ name: cfg_source, text: i18n("%1 (not connected)", plain(cfg_source)) });
         return list;
     }
     CommandSource {
@@ -55,7 +55,7 @@ NeonConfigPage {
             try { found = JSON.parse(stdout); } catch (e) { return; }
             const next = found.map(s => {
                 const output = s.name.endsWith(".monitor");
-                const text = s.description.replace(/^Monitor of /, "");
+                const text = page.plain(s.description.replace(/^Monitor of /, ""));
                 return { name: s.name, text: output ? i18n("Output: %1", text) : i18n("Input: %1", text) };
             }).sort((a, b) => b.text.localeCompare(a.text));
             if (JSON.stringify(next) !== JSON.stringify(page.devices))
