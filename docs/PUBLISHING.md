@@ -42,18 +42,35 @@ The store ([store.kde.org](https://store.kde.org)) is where **Add Widgets > Get 
 
 ### Once per widget
 
-1. Make an account and log in.
-2. Add a product for each widget: people install them one at a time, and Plasma installs one package per product. Choose the category for **Plasma 6 widgets**; the ones for Plasma 5 don't show up in Plasma 6.
-3. Fill in the name, description, license, source link and pictures from [Store texts](#store-texts) below.
-4. Mark it as based on another work where the form allows it, and link to [neon-kde-widgets](https://github.com/sndpkiran/neon-kde-widgets). The description says so in any case.
-5. Under **Files**, upload the widget's `.plasmoid` from the GitHub release, so that both are the same file.
-6. Test it: **Get New Widgets**, search for the name, install, add it to the desktop.
+1. Log in, and open **Add Product** from your products page. Make a product for each widget: people install them one at a time, and Plasma installs one package per product.
+2. Fill in **Basics**. Fields that aren't in this table stay empty.
 
-A listing is public as soon as you publish it; nobody reviews it first. The exact names of the fields may differ from the above, since the form is only visible after logging in.
+   | Field | What to enter |
+   | --- | --- |
+   | Product Name | The widget's name, such as `Neon Pi-hole` |
+   | Category | Search for `plasma 6` and choose the one from the store texts. It has to be under **Plasma 6 Extensions**, because Plasma only looks there |
+   | Product Description | The widget's summary, its text and the common ending, from [Store texts](#store-texts), with an empty line between them |
+   | Version | The version of the release, without `v`: `0.1.0` |
+   | Link to Source/Code | `https://github.com/pgaetani/neon-kde-widgets-extra` |
+   | Product Original or Modification | **Mod**, because the widgets are built on Neon KDE Widgets |
+   | License | **GPLv3**. The form has no "GPLv3 or later"; the common ending of the description gives the exact license |
+   | Tags | From the store texts. A tag can't contain spaces |
+   | Product Logo | The widget's own picture |
+   | Gallery Pictures | The widget's own picture, then [styles.png](images/styles.png) and [group.png](images/group.png). At most 5, of 5 MB each |
+   | Link to your product homepage | The widget's page: `https://github.com/pgaetani/neon-kde-widgets-extra/tree/main/neon-pihole` |
+
+   The form wants the source link to show who made the original and under which license. The readme and [CREDITS.md](../CREDITS.md) do that.
+3. **Next** already creates the product on the store, so don't start over with a second one if something goes wrong after it: look under **Products** first.
+4. Leave **Settings** as it is.
+5. Under **Files**, accept the terms and use **Add File(s)** to upload the widget's `.plasmoid` from the GitHub release, so that both are the same file. Not **Add URL**. Then enter the version in the file's row.
+6. **Save**, and check the product's page: the line breaks and lists in the description, the pictures and the file.
+7. Test it: **Get New Widgets**, search for the name, install, add it to the desktop.
+
+Do one widget completely, including the test, before you add the others.
 
 ### For every release
 
-Upload the new `.plasmoid` under **Files** of each product, remove the old one, and set the product's version to the same number. Plasma compares it to tell people about an update.
+In each product, use **Update** in the file's row under **Files** to replace the old `.plasmoid` with the new one. Then set the version in that row and the one under **Basics** to the new number. Plasma compares it to tell people about an update.
 
 ### Worth knowing
 
@@ -63,11 +80,10 @@ Upload the new `.plasmoid` under **Files** of each product, remove the old one, 
 
 ## Store texts
 
+The form has no field for the summary, so it's the first line of the description.
+
 The same for every widget:
 
-- **License:** GPL-3.0-or-later
-- **Source:** `https://github.com/pgaetani/neon-kde-widgets-extra`
-- **Pictures:** the widget's own first, then [styles.png](images/styles.png) and [group.png](images/group.png)
 - **End of the description:**
 
   ```text
@@ -75,12 +91,14 @@ The same for every widget:
 
   Based on Neon KDE Widgets by sndpkiran (https://github.com/sndpkiran/neon-kde-widgets), with the same look. An independent project, not made or endorsed by sndpkiran or KDE.
 
+  License: GPL-3.0-or-later
   Source, help and bug reports: https://github.com/pgaetani/neon-kde-widgets-extra
   ```
 
 ### Neon Pi-hole
 
 - **Summary:** Live statistics of your Pi-hole, in neon
+- **Category:** Plasma 6 Monitoring
 - **Tags:** pihole, dns, adblock, network, monitor
 - **Picture:** [pihole.png](images/pihole.png)
 
@@ -101,6 +119,7 @@ Needs Pi-hole 6. This is an unofficial widget: it isn't made or endorsed by Pi-h
 ### Neon RSS
 
 - **Summary:** Headlines from your RSS and Atom feeds as a neon ticker
+- **Category:** Plasma 6 Applets
 - **Tags:** rss, atom, news, feed, ticker
 - **Picture:** [rss.png](images/rss.png)
 
@@ -118,7 +137,8 @@ Needs Python 3.
 ### Neon Forex
 
 - **Summary:** Exchange rates with their change and history
-- **Tags:** currency, exchange rate, forex, money
+- **Category:** Plasma 6 Applets
+- **Tags:** currency, exchange-rate, forex, money
 - **Picture:** [forex.png](images/forex.png)
 
 ```text
@@ -130,6 +150,7 @@ The rates come from Frankfurter (frankfurter.dev), which combines the reference 
 ### Neon Stocks
 
 - **Summary:** Stocks, indexes, funds and crypto with history graphs
+- **Category:** Plasma 6 Applets
 - **Tags:** stocks, shares, finance, crypto, ticker
 - **Picture:** [stocks.png](images/stocks.png)
 
@@ -146,7 +167,8 @@ The prices come from Yahoo Finance and can be 15 minutes or more behind, so don'
 ### Neon Departures
 
 - **Summary:** A live departure board for trains, trams, metros, buses and ferries
-- **Tags:** train, bus, tram, public transport, timetable
+- **Category:** Plasma 6 Applets
+- **Tags:** train, bus, tram, public-transport, timetable
 - **Picture:** [departures.png](images/departures.png)
 
 ```text
@@ -162,6 +184,7 @@ The data comes from Transitous (transitous.org), a free community-run service th
 ### Neon Standings
 
 - **Summary:** The table of your football league or cup
+- **Category:** Plasma 6 Applets
 - **Tags:** football, soccer, sports, league, table
 - **Picture:** [standings.png](images/standings.png)
 
@@ -178,6 +201,7 @@ The data comes from ESPN, which doesn't officially offer it to other programs, s
 ### Neon Uptime
 
 - **Summary:** Whether your servers and services are up, with history
+- **Category:** Plasma 6 Monitoring
 - **Tags:** uptime, server, monitor, ping, network
 - **Picture:** [uptime.png](images/uptime.png)
 
@@ -194,6 +218,7 @@ Checks only run while the widget does. Needs Python 3, and ping for services che
 ### Neon Visualizer
 
 - **Summary:** The sound that's playing, as neon bars, a wave or a ring
+- **Category:** Plasma 6 Multimedia
 - **Tags:** audio, music, visualizer, spectrum, cava
 - **Picture:** [visualizer.png](images/visualizer.png)
 
