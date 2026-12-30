@@ -29,7 +29,7 @@ Item {
         pending = xhr;
         xhr.onreadystatechange = () => {
             // Not the current request anymore: from before a settings change, or given up on
-            if (xhr.readyState !== XMLHttpRequest.DONE || xhr !== source.pending)
+            if (xhr.readyState !== XMLHttpRequest.DONE || xhr !== source?.pending)
                 return;
             const table = xhr.status === 200 ? Standings.parse(xhr.responseText) : null;
             source.settle(table, Standings.problemOf(xhr.status, table));

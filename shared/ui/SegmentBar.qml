@@ -3,6 +3,8 @@
 //
 // Taken from neon-kde-widgets by sndpkiran.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 
 // style: 0 segmented, 1 solid, 2 thin line, 3 gradient

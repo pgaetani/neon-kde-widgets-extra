@@ -8,6 +8,7 @@ QtObject {
     property string title: "TST.TITLE"
     property string statusText: "LIVE"
     property string offlineText: ""
+    property string spokenText: "Test"
     property var metricInfo: []
     property var graphed: ({})
     property var metricData: ({})

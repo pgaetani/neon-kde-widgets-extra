@@ -138,6 +138,20 @@ Item {
     }
 
     SegmentBar { id: bar; width: 200; height: 10; u: 10 }
+    CompactStat { id: stat; label: "FIN.STOCKS"; valueText: "NO SIGNAL"; pixelSize: 20 }
+    TestCase {
+        name: "CompactStat"
+        when: windowShown
+        function test_room() {
+            stat.room = Infinity;
+            compare(stat.size, 20);
+            verify(stat.width > 100);
+            stat.room = 80;
+            verify(stat.size < 20);
+            tryVerify(() => stat.width <= 80, 1000);
+        }
+    }
+
     TestCase {
         name: "SegmentBar"
         function test_lit() {

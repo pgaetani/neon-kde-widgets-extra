@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -74,7 +76,7 @@ NeonConfigPage {
         searchNote = i18n("Searching…");
         const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = () => {
-            if (xhr.readyState !== XMLHttpRequest.DONE || mine !== page.searches)
+            if (xhr.readyState !== XMLHttpRequest.DONE || mine !== page?.searches)
                 return;
             let found = null;
             try { found = JSON.parse(xhr.responseText); } catch (e) { /* not JSON */ }
@@ -116,6 +118,7 @@ NeonConfigPage {
             id: searchField
             Layout.fillWidth: true
             placeholderText: i18n("Find a station or stop to add, e.g. Utrecht Centraal")
+            Accessible.name: placeholderText
             autoAccept: false
             onTextEdited: typing.restart()
             onAccepted: { typing.stop(); page.search(text.trim()); }
@@ -170,6 +173,7 @@ NeonConfigPage {
                         Layout.fillWidth: true
                         font.bold: true
                         placeholderText: i18n("Name")
+                        Accessible.name: i18n("Name")
                         onTextEdited: page.change(entry.index, "name", text)
                     }
                     QQC2.ToolButton {
@@ -222,6 +226,7 @@ NeonConfigPage {
                         id: linesField
                         Layout.fillWidth: true
                         placeholderText: i18n("All, or e.g. 2, 12, IC")
+                        Accessible.name: i18n("Lines:")
                         onTextEdited: page.change(entry.index, "lines", text)
                     }
                     QQC2.Label { text: i18n("Final stop:") }
@@ -229,6 +234,7 @@ NeonConfigPage {
                         id: toField
                         Layout.fillWidth: true
                         placeholderText: i18n("All, or part of the name")
+                        Accessible.name: i18n("Final stop:")
                         onTextEdited: page.change(entry.index, "to", text)
                     }
                     QQC2.Label { text: i18n("Include:") }

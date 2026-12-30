@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami

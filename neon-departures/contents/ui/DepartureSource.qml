@@ -76,8 +76,9 @@ Item {
         const xhr = new XMLHttpRequest();
         pending.push(xhr);
         xhr.onreadystatechange = () => {
-            if (xhr.readyState !== XMLHttpRequest.DONE || started !== source.generation)
+            if (xhr.readyState !== XMLHttpRequest.DONE || started !== source?.generation)
                 return;
+            source.pending = source.pending.filter(x => x !== xhr);
             let body = null;
             try { body = JSON.parse(xhr.responseText); } catch (e) { /* not JSON */ }
             done(xhr.status, body);

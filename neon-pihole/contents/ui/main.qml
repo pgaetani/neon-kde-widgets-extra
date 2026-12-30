@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
@@ -27,8 +29,8 @@ PlasmoidItem {
     property real ratePeak: 0
     onRateChanged: if (rate > ratePeak) ratePeak = rate
 
-    readonly property string state: pihole.blocking?.blocking ?? ""
-    readonly property bool blockingOff: state !== "" && state !== "enabled"
+    readonly property string mode: pihole.blocking?.blocking ?? ""
+    readonly property bool blockingOff: mode !== "" && mode !== "enabled"
     readonly property string stateDetail: {
         const seconds = pihole.blocking?.timer;
         if (typeof seconds === "number")
@@ -74,10 +76,10 @@ PlasmoidItem {
         const blockedShare = share(q?.blocked), cachedShare = share(q?.cached);
         return {
             status: {
-                value: state === "" ? "--" : state === "enabled" ? "ON" : state === "disabled" ? "OFF" : "ERR",
+                value: mode === "" ? "--" : mode === "enabled" ? "ON" : mode === "disabled" ? "OFF" : "ERR",
                 detail: waiting || stateDetail,
                 options: ["ON", "OFF"],
-                warn: blockingOff, crit: state === "failed"
+                warn: blockingOff, crit: mode === "failed"
             },
             rate: {
                 value: isNaN(rate) ? "--/min" : rate.toFixed(rate < 10 ? 1 : 0) + "/min",

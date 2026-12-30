@@ -108,6 +108,9 @@ Item {
                                           digits: "", options: [], chart: null })
     readonly property var noSamples: []
 
+    // For screen readers
+    readonly property string spokenText: [widget.toolTipMainText, widget.toolTipSubText].filter(t => t).join("\n")
+
     function metricInfoFor(key) { return metricInfo.find(m => m.key === key) || { key: key, label: key, short: key }; }
     function togglePopup() { widget.expanded = !widget.expanded; }
     function kindOf(key) { return metricInfoFor(key).kind || "bar"; }

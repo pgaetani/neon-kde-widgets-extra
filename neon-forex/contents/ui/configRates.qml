@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -63,7 +65,7 @@ NeonConfigPage {
         // Only for the names next to the codes; without a connection they're left out
         const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = () => {
-            if (xhr.readyState !== XMLHttpRequest.DONE || xhr.status !== 200)
+            if (xhr.readyState !== XMLHttpRequest.DONE || xhr.status !== 200 || !page)
                 return;
             try {
                 page.names = Pairs.toObject(JSON.parse(xhr.responseText).map(c => [c.iso_code, c.name]));
@@ -100,12 +102,14 @@ NeonConfigPage {
                 CodeField {
                     id: baseField
                     placeholderText: "EUR"
+                    Accessible.name: i18n("From currency")
                     onTextEdited: { pairModel.setProperty(entry.index, "base", text.toUpperCase()); page.save(); }
                 }
                 QQC2.Label { text: "→" }
                 CodeField {
                     id: quoteField
                     placeholderText: "USD"
+                    Accessible.name: i18n("To currency")
                     onTextEdited: { pairModel.setProperty(entry.index, "quote", text.toUpperCase()); page.save(); }
                 }
                 QQC2.Label {

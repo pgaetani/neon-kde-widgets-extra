@@ -13,6 +13,8 @@ MouseArea {
     required property var look           // drawing settings, see main.qml
     required property var source         // the AudioSource
     readonly property bool vertical: host.vertical
+    readonly property real pixelSize: vertical ? width * 0.2 : height * 0.42
+    readonly property real room: vertical ? width - Kirigami.Units.smallSpacing * 2 : Infinity
     readonly property bool offline: host.offlineText !== ""
     // Sideways only makes sense along a vertical panel
     readonly property int side: !vertical && look.side >= 2 ? 0 : look.side
@@ -22,6 +24,9 @@ MouseArea {
     Layout.minimumHeight: !vertical ? 0 : side >= 2 && !offline ? look.panelWidth : width * 0.7
     Layout.maximumHeight: vertical ? Layout.minimumHeight : Infinity
     onClicked: host.togglePopup()
+    Accessible.role: Accessible.Button
+    Accessible.name: host.spokenText
+    Accessible.onPressAction: host.togglePopup()
 
     Turned {
         visible: !compact.offline
@@ -48,6 +53,6 @@ MouseArea {
         warn: true
         primary: compact.host.primary; accent: compact.host.accent; warning: compact.host.warning
         fontFamily: compact.host.fontFamily
-        pixelSize: compact.vertical ? compact.width * 0.12 : compact.height * 0.42
+        pixelSize: compact.pixelSize; room: compact.room
     }
 }

@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts

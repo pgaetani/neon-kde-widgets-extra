@@ -48,7 +48,7 @@ Item {
         for (const symbol of symbols) {
             const xhr = requests[symbol];
             xhr.onreadystatechange = () => {
-                if (xhr.readyState !== XMLHttpRequest.DONE || started !== source.generation)
+                if (xhr.readyState !== XMLHttpRequest.DONE || started !== source?.generation)
                     return;
                 let quote = null;
                 try { quote = Stocks.readChart(JSON.parse(xhr.responseText)); } catch (e) { /* not JSON */ }

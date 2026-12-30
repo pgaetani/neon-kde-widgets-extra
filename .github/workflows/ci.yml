@@ -63,5 +63,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Tests
         run: tests/run.sh
+      - name: Lint QML
+        run: tests/lint-qml.sh
       - name: Load every widget
         run: tests/smoke.sh

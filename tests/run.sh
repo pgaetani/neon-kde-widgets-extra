@@ -21,6 +21,7 @@ fi
 
 if [ "$only" = all ] || [ "$only" = qml ]; then
     echo "== QML"
+    ./install.sh --build all >/dev/null
     work=$(mktemp -d)
     python3 tests/fake_pihole.py > "$work/port" &
     server=$!
@@ -38,7 +39,9 @@ QtObject { readonly property string pihole: \"http://127.0.0.1:$(cat "$work/port
     input=tests/qml
     [ -z "$name" ] || input=tests/qml/tst_$name.qml
     # Fixed locale and time zone, so that the results don't depend on the system
-    QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software LC_ALL=C.UTF-8 TZ=UTC QML_DISABLE_DISK_CACHE=1 \
+    # and a proxy that doesn't exist, so that nothing reaches the internet
+    http_proxy=${NEON_TEST_PROXY:=http://127.0.0.1:9} https_proxy=$NEON_TEST_PROXY no_proxy=127.0.0.1 \
+        QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software LC_ALL=C.UTF-8 TZ=UTC QML_DISABLE_DISK_CACHE=1 \
         "$(qt6_tool qmltestrunner)" -input "$input" -import "$work" > "$work/log" 2>&1 || failed=1
     grep -vE '^(PASS |\*{9}|Config:)' "$work/log" || true
     # Errors in QML code are only warnings to the test runner

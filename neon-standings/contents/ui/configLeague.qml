@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -60,7 +62,7 @@ NeonConfigPage {
         note = i18n("Loading the teams…");
         const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = () => {
-            if (xhr.readyState !== XMLHttpRequest.DONE || mine !== page.requests)
+            if (xhr.readyState !== XMLHttpRequest.DONE || mine !== page?.requests)
                 return;
             const found = xhr.status === 200 ? Standings.parse(xhr.responseText) : null;
             const problem = Standings.problemOf(xhr.status, found);

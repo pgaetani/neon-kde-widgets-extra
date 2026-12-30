@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -180,6 +182,8 @@ Item {
                                         elide: Text.ElideRight
                                         font.underline: nameHover.hovered && row.web
                                         color: row.s.up === false ? full.host.critical : full.host.primary
+                                        Accessible.role: row.web ? Accessible.Link : Accessible.StaticText
+                                        Accessible.onPressAction: if (row.web) Qt.openUrlExternally(row.s.target)
                                         HoverHandler {
                                             id: nameHover
                                             enabled: row.web

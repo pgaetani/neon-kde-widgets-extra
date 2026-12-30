@@ -7,18 +7,19 @@ import QtQuick
 //   SensorSource { id: cpu; sensorId: "cpu/all/usage"; interval: root.updateInterval }
 // The sensors module is loaded at runtime, so a missing one doesn't break the widget.
 Item {
-    id: source
+    id: probe
 
     property string sensorId
     property int interval: 1000          // ms
     property bool active: true
 
+    readonly property var sensor: loader.item
     readonly property real value: {      // NaN = no data
-        const v = loader.item?.value;
+        const v = sensor?.value;
         return typeof v === "number" && isFinite(v) ? v : NaN;
     }
-    readonly property string text: String(loader.item?.formattedValue ?? "")
-    readonly property real maximum: loader.item?.maximum > 0 ? loader.item.maximum : NaN
+    readonly property string text: String(sensor?.formattedValue ?? "")
+    readonly property real maximum: sensor?.maximum > 0 ? sensor.maximum : NaN
     // A sensor ID that doesn't exist stays "loading" forever, so give up after a while
     property bool timedOut: false
     readonly property string problem: !isNaN(value) ? "" : timedOut ? "NO SENSOR" : "SCANNING…"
@@ -29,9 +30,10 @@ Item {
         id: loader
         source: "SensorBackend.qml"
         onLoaded: {
-            item.sensorId = Qt.binding(() => source.sensorId);
-            item.enabled = Qt.binding(() => source.active);
-            item.updateRateLimit = Qt.binding(() => source.interval);
+            const sensor = probe.sensor;
+            sensor.sensorId = Qt.binding(() => probe.sensorId);
+            sensor.enabled = Qt.binding(() => probe.active);
+            sensor.updateRateLimit = Qt.binding(() => probe.interval);
         }
     }
 
@@ -39,7 +41,7 @@ Item {
     Timer {
         id: timeout
         interval: 5000
-        running: source.active
-        onTriggered: source.timedOut = true
+        running: probe.active
+        onTriggered: probe.timedOut = true
     }
 }

@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -15,10 +17,14 @@ MouseArea {
     required property var host           // the NeonCore
     readonly property bool vertical: host.vertical
     readonly property real pixelSize: vertical ? width * 0.2 : height * 0.42
+    readonly property real room: vertical ? width - Kirigami.Units.smallSpacing * 2 : Infinity
 
     Layout.minimumWidth: vertical ? 0 : grid.implicitWidth + Kirigami.Units.smallSpacing * 2
     Layout.minimumHeight: vertical ? grid.implicitHeight + Kirigami.Units.smallSpacing * 2 : 0
     onClicked: host.togglePopup()
+    Accessible.role: Accessible.Button
+    Accessible.name: host.spokenText
+    Accessible.onPressAction: host.togglePopup()
 
     GridLayout {
         id: grid
@@ -31,17 +37,18 @@ MouseArea {
 
         CompactStat {
             visible: compact.host.offlineText !== ""
-            label: compact.host.title; valueText: "NO SIGNAL"
+            // Without the "NET." in a vertical panel, where every letter makes the text smaller
+            label: compact.vertical ? compact.host.title.replace(/^\w+\./, "") : compact.host.title; valueText: "NO SIGNAL"
             warn: true
             accent: compact.host.accent; warning: compact.host.warning
-            fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize
+            fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize; room: compact.room
         }
         // Something to click when no metric is shown in the panel
         CompactStat {
             visible: compact.host.offlineText === "" && compact.host.panelKeys.length === 0
             label: "NEON"; valueText: "//"
             primary: compact.host.primary; accent: compact.host.accent
-            fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize
+            fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize; room: compact.room
         }
         Repeater {
             model: compact.host.offlineText ? [] : compact.host.panelKeys
@@ -52,7 +59,7 @@ MouseArea {
                 warn: m.warn; crit: m.crit
                 primary: compact.host.primary; accent: compact.host.accent
                 warning: compact.host.warning; critical: compact.host.critical
-                fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize
+                fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize; room: compact.room
             }
         }
     }

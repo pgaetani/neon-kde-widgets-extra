@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -165,6 +167,9 @@ Item {
                         hoverEnabled: true
                         cursorShape: line.modelData.link ? Qt.PointingHandCursor : Qt.ArrowCursor
                         onClicked: full.ticker.open(line.modelData.link)
+                        Accessible.role: Accessible.Link
+                        Accessible.name: line.modelData.title
+                        Accessible.onPressAction: full.ticker.open(line.modelData.link)
                     }
                 }
             }

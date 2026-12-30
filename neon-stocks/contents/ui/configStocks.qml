@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -82,7 +84,7 @@ NeonConfigPage {
         searchNote = i18n("Searching…");
         const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = () => {
-            if (xhr.readyState !== XMLHttpRequest.DONE || mine !== page.searches)
+            if (xhr.readyState !== XMLHttpRequest.DONE || mine !== page?.searches)
                 return;
             let found = null;
             try { found = JSON.parse(xhr.responseText).quotes; } catch (e) { /* not JSON */ }
@@ -127,6 +129,7 @@ NeonConfigPage {
             id: searchField
             Layout.fillWidth: true
             placeholderText: i18n("Find a stock, index, fund or coin to add, e.g. Apple or AAPL")
+            Accessible.name: placeholderText
             autoAccept: false
             onTextEdited: typing.restart()
             onAccepted: { typing.stop(); page.search(text.trim()); }
@@ -179,12 +182,14 @@ NeonConfigPage {
                     Layout.fillWidth: true
                     maximumLength: page.nameLength
                     placeholderText: i18n("Name to show (optional)")
+                    Accessible.name: entry.symbol + ", " + placeholderText
                     onTextEdited: { stockModel.setProperty(entry.index, "name", text); page.save(); }
                 }
                 QQC2.TextField {
                     id: breakEvenField
                     Layout.preferredWidth: Kirigami.Units.gridUnit * 7
                     placeholderText: i18n("Break-even price")
+                    Accessible.name: entry.symbol + ", " + placeholderText
                     inputMethodHints: Qt.ImhFormattedNumbersOnly
                     validator: RegularExpressionValidator { regularExpression: /[0-9]*[.,]?[0-9]*/ }
                     onTextEdited: { stockModel.setProperty(entry.index, "breakEven", text); page.save(); }

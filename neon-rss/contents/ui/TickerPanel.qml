@@ -18,12 +18,16 @@ MouseArea {
     required property var source         // the FeedSource
     readonly property bool vertical: host.vertical
     readonly property real pixelSize: vertical ? width * 0.2 : height * 0.42
+    readonly property real room: vertical ? width - Kirigami.Units.smallSpacing * 2 : Infinity
     readonly property bool showStrip: !vertical && source.count > 0
 
     Layout.minimumWidth: vertical ? 0 : showStrip ? ticker.panelWidth : stat.implicitWidth + Kirigami.Units.smallSpacing * 2
     Layout.maximumWidth: vertical ? Infinity : Layout.minimumWidth
     Layout.minimumHeight: vertical ? stat.implicitHeight + Kirigami.Units.smallSpacing * 2 : 0
     onClicked: host.togglePopup()
+    Accessible.role: Accessible.Button
+    Accessible.name: host.spokenText
+    Accessible.onPressAction: host.togglePopup()
 
     TickerStrip {
         visible: compact.showStrip
@@ -45,7 +49,6 @@ MouseArea {
         warn: compact.host.offlineText !== ""
         primary: compact.host.primary; accent: compact.host.accent; warning: compact.host.warning
         fontFamily: compact.host.fontFamily
-        // "NO SIGNAL" is too wide for a vertical panel at the normal size
-        pixelSize: compact.vertical && compact.host.offlineText ? compact.pixelSize * 0.6 : compact.pixelSize
+        pixelSize: compact.pixelSize; room: compact.room
     }
 }

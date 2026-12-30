@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -16,17 +18,21 @@ MouseArea {
     required property var monitor
     readonly property bool vertical: host.vertical
     readonly property real pixelSize: vertical ? width * 0.2 : height * 0.42
+    readonly property real room: vertical ? width - Kirigami.Units.smallSpacing * 2 : Infinity
     readonly property bool offline: host.offlineText !== ""
     readonly property var firstDown: monitor.down[0] ?? null
 
     Layout.minimumWidth: vertical ? 0 : grid.implicitWidth + Kirigami.Units.smallSpacing * 2
     Layout.minimumHeight: vertical ? grid.implicitHeight + Kirigami.Units.smallSpacing * 2 : 0
     onClicked: host.togglePopup()
+    Accessible.role: Accessible.Button
+    Accessible.name: host.spokenText
+    Accessible.onPressAction: host.togglePopup()
 
     component Stat: CompactStat {
         primary: compact.host.primary; accent: compact.host.accent
         warning: compact.host.warning; critical: compact.host.critical
-        fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize
+        fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize; room: compact.room
     }
 
     GridLayout {
@@ -44,8 +50,7 @@ MouseArea {
                        : compact.monitor.noNetwork ? "?" : compact.monitor.upCount + "/" + compact.monitor.list.length
             warn: compact.offline
             crit: !compact.offline && compact.firstDown !== null
-            // "NO SIGNAL" is too wide for a vertical panel at the normal size
-            pixelSize: compact.vertical && compact.offline ? compact.pixelSize * 0.6 : compact.pixelSize
+            pixelSize: compact.pixelSize; room: compact.room
         }
         Stat {
             visible: !compact.vertical && !compact.offline && compact.firstDown !== null

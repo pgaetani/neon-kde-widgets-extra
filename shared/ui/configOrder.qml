@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -75,6 +77,8 @@ KCM.SimpleKCM {
 
             delegate: Item {
                 id: delegateRoot
+                required property int index    // read by the drag handle
+                required property string key
                 width: ListView.view.width
                 implicitHeight: entry.implicitHeight
 
@@ -92,7 +96,7 @@ KCM.SimpleKCM {
                         }
                         QQC2.Label {
                             Layout.fillWidth: true
-                            text: Metrics.list.find(m => m.key === model.key).name
+                            text: Metrics.list.find(m => m.key === delegateRoot.key).name
                         }
                     }
                 }

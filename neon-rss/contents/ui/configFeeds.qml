@@ -4,6 +4,8 @@
 //
 // Based on neon-kde-widgets by sndpkiran, changed since December 2026.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -78,6 +80,7 @@ NeonConfigPage {
                     id: urlField
                     Layout.fillWidth: true
                     placeholderText: "https://example.org/feed.xml"
+                    Accessible.name: i18n("Address")
                     inputMethodHints: Qt.ImhUrlCharactersOnly
                     onTextEdited: { feedModel.setProperty(entry.index, "url", text); page.save(); }
                 }
@@ -85,6 +88,7 @@ NeonConfigPage {
                     id: nameField
                     Layout.preferredWidth: Kirigami.Units.gridUnit * 8
                     placeholderText: i18n("Name")
+                    Accessible.name: placeholderText
                     onTextEdited: { feedModel.setProperty(entry.index, "name", text); page.save(); }
                 }
                 QQC2.ToolButton {
