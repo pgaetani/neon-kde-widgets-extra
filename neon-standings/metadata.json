@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Id": "io.github.pgaetani.neonstandings",
+        "Name": "Neon Standings",
+        "Description": "Neon HUD-style football league table, with an optional team to follow",
+        "Icon": "games-highscores",
+        "Authors": [
+            {
+                "Name": "pgaetani"
+            }
+        ],
+        "Category": "Online Services",
+        "License": "GPL-3.0-or-later",
+        "Version": "0.1.0",
+        "EnabledByDefault": true
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

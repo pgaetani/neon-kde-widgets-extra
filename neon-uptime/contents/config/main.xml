@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <!-- one "address name" per service, in display order; the name is optional.
+             Addresses: https://example.org/page, example.org:22 (a TCP port), example.org (ping) -->
+        <entry name="services" type="StringList">
+            <default></default>
+        </entry>
+        <!-- covered by the graphs and percentages: a key of PERIODS in uptime.js and check.py -->
+        <entry name="period" type="String">
+            <default>24h</default>
+        </entry>
+        <!-- list services that are down before the others -->
+        <entry name="downFirst" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- down takes the critical color -->
+        <entry name="upColor" type="Color">
+            <default>#39ff14</default>
+        </entry>
+        <!-- seconds to wait for an answer -->
+        <entry name="timeout" type="Int">
+            <default>5</default>
+            <min>1</min>
+            <max>20</max>
+        </entry>
+        <!-- also accept self-signed, expired and otherwise invalid HTTPS certificates -->
+        <entry name="anyCertificate" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <!-- used by shared/ui, keep in every widget -->
+        <!-- ms -->
+        <entry name="updateInterval" type="Int">
+            <default>60000</default>
+            <min>15000</min>
+            <max>3600000</max>
+        </entry>
+
+        <!-- appearance: read by shared/ui, keep these entries in every widget -->
+        <!-- 0 = Panel (solid HUD box), 1 = Holo (blends into the wallpaper) -->
+        <entry name="style" type="Int">
+            <default>0</default>
+            <min>0</min>
+            <max>1</max>
+        </entry>
+        <!-- frame outline (Panel) / corner brackets (Holo) and the accent tabs -->
+        <entry name="showBorder" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- title line and divider at the top -->
+        <entry name="showHeader" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="primaryColor" type="Color">
+            <default>#00f0ff</default>
+        </entry>
+        <entry name="accentColor" type="Color">
+            <default>#ff2a6d</default>
+        </entry>
+        <!-- warning color: follows the accent color unless the user picks their own -->
+        <entry name="warningSameAsAccent" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="warningColor" type="Color">
+            <default>#ff2a6d</default>
+        </entry>
+        <!-- used when a value reaches a critical level -->
+        <entry name="criticalColor" type="Color">
+            <default>#ff1a1a</default>
+        </entry>
+        <entry name="backgroundOpacity" type="Int">
+            <default>75</default>
+            <min>0</min>
+            <max>100</max>
+        </entry>
+        <entry name="fontFamily" type="String">
+            <default></default>
+        </entry>
+        <entry name="glow" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="glowStrength" type="Int">
+            <default>70</default>
+            <min>0</min>
+            <max>100</max>
+        </entry>
+        <entry name="scanlines" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- slow glow band moving down the widget (costs a little CPU: it redraws ~15x a second) -->
+        <entry name="scanSweep" type="Bool">
+            <default>true</default>
+        </entry>
+    </group>
+</kcfg>

@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Id": "io.github.pgaetani.neondepartures",
+        "Name": "Neon Departures",
+        "Description": "Neon HUD-style departure board for trains, trams, buses, metros and ferries",
+        "Icon": "routeplanning",
+        "Authors": [
+            {
+                "Name": "pgaetani"
+            }
+        ],
+        "Category": "Online Services",
+        "License": "GPL-3.0-or-later",
+        "Version": "0.1.0",
+        "EnabledByDefault": true
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

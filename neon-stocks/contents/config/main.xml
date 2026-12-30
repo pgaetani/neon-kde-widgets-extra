@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <!-- one "SYMBOL|Name|break-even price" per stock, in display order (Yahoo Finance symbols).
+             The last two are optional. -->
+        <!-- the price is in the currency the stock is traded in -->
+        <entry name="stocks" type="StringList">
+            <default>^GSPC|S&amp;P 500,AAPL,MSFT,NVDA</default>
+        </entry>
+        <entry name="showGraph" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- period covered by the graphs: a key of RANGES in stocks.js -->
+        <entry name="range" type="String">
+            <default>ytd</default>
+        </entry>
+        <!-- change shown next to the price: 0 = since the previous close, 1 = over the graph's period -->
+        <entry name="changeOver" type="Int">
+            <default>0</default>
+            <min>0</min>
+            <max>1</max>
+        </entry>
+        <entry name="showCurrency" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- where it's traded, below its name -->
+        <entry name="showExchange" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- the change takes the rising or falling color -->
+        <entry name="colorChange" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- the price takes them too: above or below the break-even price, if it has one -->
+        <entry name="colorBreakEven" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="risingColor" type="Color">
+            <default>#39ff14</default>
+        </entry>
+        <entry name="fallingColor" type="Color">
+            <default>#ff3b3b</default>
+        </entry>
+        <!-- ms, while a market is open -->
+        <entry name="updateInterval" type="Int">
+            <default>120000</default>
+            <min>60000</min>
+            <max>3600000</max>
+        </entry>
+
+        <!-- appearance: read by shared/ui, keep these entries in every widget -->
+        <!-- 0 = Panel (solid HUD box), 1 = Holo (blends into the wallpaper) -->
+        <entry name="style" type="Int">
+            <default>0</default>
+            <min>0</min>
+            <max>1</max>
+        </entry>
+        <!-- metrics without a bar: 0 = leader dots, 1 = digit cells, 2 = plate -->
+        <entry name="numberStyle" type="Int">
+            <default>1</default>
+            <min>0</min>
+            <max>2</max>
+        </entry>
+        <!-- frame outline (Panel) / corner brackets (Holo) and the accent tabs -->
+        <entry name="showBorder" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- title line and divider at the top -->
+        <entry name="showHeader" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="primaryColor" type="Color">
+            <default>#00f0ff</default>
+        </entry>
+        <entry name="accentColor" type="Color">
+            <default>#ff2a6d</default>
+        </entry>
+        <!-- warning color: follows the accent color unless the user picks their own -->
+        <entry name="warningSameAsAccent" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="warningColor" type="Color">
+            <default>#ff2a6d</default>
+        </entry>
+        <!-- used when a value reaches a critical level -->
+        <entry name="criticalColor" type="Color">
+            <default>#ff1a1a</default>
+        </entry>
+        <entry name="backgroundOpacity" type="Int">
+            <default>75</default>
+            <min>0</min>
+            <max>100</max>
+        </entry>
+        <entry name="fontFamily" type="String">
+            <default></default>
+        </entry>
+        <entry name="glow" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="glowStrength" type="Int">
+            <default>70</default>
+            <min>0</min>
+            <max>100</max>
+        </entry>
+        <entry name="scanlines" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- slow glow band moving down the widget (costs a little CPU: it redraws ~15x a second) -->
+        <entry name="scanSweep" type="Bool">
+            <default>true</default>
+        </entry>
+    </group>
+</kcfg>

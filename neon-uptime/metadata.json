@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Id": "io.github.pgaetani.neonuptime",
+        "Name": "Neon Uptime",
+        "Description": "Neon HUD-style uptime monitor for servers and services, with response times and history",
+        "Icon": "network-server",
+        "Authors": [
+            {
+                "Name": "pgaetani"
+            }
+        ],
+        "Category": "System Information",
+        "License": "GPL-3.0-or-later",
+        "Version": "0.1.0",
+        "EnabledByDefault": true
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

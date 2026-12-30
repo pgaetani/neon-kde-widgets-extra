@@ -1,0 +1,53 @@
+import QtQuick
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+import "board.js" as Board
+
+// Panel view: line and minutes of the next departures. Click opens the board.
+MouseArea {
+    id: compact
+
+    required property var host           // the NeonCore
+    required property var board
+    readonly property bool vertical: host.vertical
+    readonly property real pixelSize: vertical ? width * 0.2 : height * 0.42
+    readonly property var next: board.rows.filter(d => !d.cancelled).slice(0, board.panelCount)
+    readonly property bool offline: host.offlineText !== ""
+
+    Layout.minimumWidth: vertical ? 0 : grid.implicitWidth + Kirigami.Units.smallSpacing * 2
+    Layout.minimumHeight: vertical ? grid.implicitHeight + Kirigami.Units.smallSpacing * 2 : 0
+    onClicked: host.togglePopup()
+
+    GridLayout {
+        id: grid
+        anchors.centerIn: parent
+        flow: compact.vertical ? GridLayout.TopToBottom : GridLayout.LeftToRight
+        rows: compact.vertical ? -1 : 1
+        columns: compact.vertical ? 1 : -1
+        columnSpacing: compact.pixelSize * 0.8
+        rowSpacing: compact.pixelSize * 0.2
+
+        CompactStat {
+            visible: compact.next.length === 0
+            label: "DEP"
+            valueText: compact.offline ? "NO SIGNAL" : compact.board.waiting ? "…" : "--"
+            warn: compact.offline
+            primary: compact.host.primary; accent: compact.host.accent; warning: compact.host.warning
+            fontFamily: compact.host.fontFamily
+            // "NO SIGNAL" is too wide for a vertical panel at the normal size
+            pixelSize: compact.vertical && compact.offline ? compact.pixelSize * 0.6 : compact.pixelSize
+        }
+        Repeater {
+            model: compact.next.length
+            CompactStat {
+                required property int index
+                readonly property var d: compact.next[index] ?? null
+                label: d?.line ?? ""
+                valueText: d ? Board.countdown(d.minutes) : ""
+                warn: d?.hurry ?? false
+                primary: compact.host.primary; accent: compact.host.accent; warning: compact.host.warning
+                fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize
+            }
+        }
+    }
+}

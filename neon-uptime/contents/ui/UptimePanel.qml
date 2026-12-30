@@ -1,0 +1,52 @@
+import QtQuick
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+
+// Panel view: how many services are up, and the first one that's down. Click opens the full view.
+MouseArea {
+    id: compact
+
+    required property var host           // the NeonCore
+    required property var monitor
+    readonly property bool vertical: host.vertical
+    readonly property real pixelSize: vertical ? width * 0.2 : height * 0.42
+    readonly property bool offline: host.offlineText !== ""
+    readonly property var firstDown: monitor.down[0] ?? null
+
+    Layout.minimumWidth: vertical ? 0 : grid.implicitWidth + Kirigami.Units.smallSpacing * 2
+    Layout.minimumHeight: vertical ? grid.implicitHeight + Kirigami.Units.smallSpacing * 2 : 0
+    onClicked: host.togglePopup()
+
+    component Stat: CompactStat {
+        primary: compact.host.primary; accent: compact.host.accent
+        warning: compact.host.warning; critical: compact.host.critical
+        fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize
+    }
+
+    GridLayout {
+        id: grid
+        anchors.centerIn: parent
+        flow: compact.vertical ? GridLayout.TopToBottom : GridLayout.LeftToRight
+        rows: compact.vertical ? -1 : 1
+        columns: compact.vertical ? 1 : -1
+        columnSpacing: compact.pixelSize * 0.6
+        rowSpacing: compact.pixelSize * 0.2
+
+        Stat {
+            label: "UP"
+            valueText: compact.offline ? "NO SIGNAL" : !compact.monitor.checkedAny ? "…"
+                       : compact.monitor.noNetwork ? "?" : compact.monitor.upCount + "/" + compact.monitor.list.length
+            warn: compact.offline
+            crit: !compact.offline && compact.firstDown !== null
+            // "NO SIGNAL" is too wide for a vertical panel at the normal size
+            pixelSize: compact.vertical && compact.offline ? compact.pixelSize * 0.6 : compact.pixelSize
+        }
+        Stat {
+            visible: !compact.vertical && !compact.offline && compact.firstDown !== null
+            label: "DOWN"
+            valueText: (compact.firstDown?.name ?? "").slice(0, 16)
+                       + (compact.monitor.down.length > 1 ? " +" + (compact.monitor.down.length - 1) : "")
+            crit: true
+        }
+    }
+}

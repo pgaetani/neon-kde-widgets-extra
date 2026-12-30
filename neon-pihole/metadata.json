@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Id": "io.github.pgaetani.neonpihole",
+        "Name": "Neon Pi-hole",
+        "Description": "Neon HUD-style live Pi-hole statistics: blocking status, queries, cache, clients and blocklist",
+        "Icon": "network-server",
+        "Authors": [
+            {
+                "Name": "pgaetani"
+            }
+        ],
+        "Category": "System Information",
+        "License": "GPL-3.0-or-later",
+        "Version": "0.1.0",
+        "EnabledByDefault": true
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

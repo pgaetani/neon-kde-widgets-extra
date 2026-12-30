@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Id": "io.github.pgaetani.neonvisualizer",
+        "Name": "Neon Visualizer",
+        "Description": "Neon HUD-style audio spectrum visualizer",
+        "Icon": "audio-volume-high",
+        "Authors": [
+            {
+                "Name": "pgaetani"
+            }
+        ],
+        "Category": "Multimedia",
+        "License": "GPL-3.0-or-later",
+        "Version": "0.1.0",
+        "EnabledByDefault": true
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
