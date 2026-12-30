@@ -16,7 +16,7 @@ function parseAddress(text) {
             ? { kind: "HTTP", target: a.replace(/^\w+/, s => s.toLowerCase()), host: host } : null;
     }
     const scheme = (a.match(/^(tcp|ping):\/\//i)?.[1] ?? "").toLowerCase();
-    if (!scheme && /^[^\/\s@]+\/\S*$/.test(a))             // example.org/page
+    if (!scheme && /^(?!\w+:\/\/)[^\/\s@]+\/\S*$/.test(a))   // example.org/page
         return parseAddress("http://" + a);
     const rest = a.replace(/^(tcp|ping):\/\//i, "").replace(/\/$/, "");
     let host = rest, port = "";

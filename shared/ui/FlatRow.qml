@@ -57,9 +57,11 @@ RowLayout {
         ownFit = Fit.best([fits]);
         appliedLabelWidth = labelWidth;
     }
-    onFitsChanged: Qt.callLater(applyFit)
-    onLabelWidthChanged: Qt.callLater(applyFit)
-    Component.onCompleted: Qt.callLater(applyFit)
+    onFitsChanged: fitting.restart()
+    onLabelWidthChanged: fitting.restart()
+    Component.onCompleted: fitting.restart()
+    // Not Qt.callLater: that still runs when the row is removed in the meantime
+    Timer { id: fitting; interval: 0; onTriggered: row.applyFit() }
     readonly property string detailText: detailAt(fit.level)
     readonly property string fullDetail: [trendText, detailText].filter(t => t).join(" ")
     FontMetrics {

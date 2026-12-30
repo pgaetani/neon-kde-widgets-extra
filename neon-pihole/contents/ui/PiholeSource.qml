@@ -210,7 +210,7 @@ Item {
     // so callLater merges them into one login. It also covers the first start.
     onApiChanged: Qt.callLater(reconnect)
     onPasswordChanged: Qt.callLater(reconnect)
-    Component.onDestruction: logout()
+    Component.onDestruction: { abortAll(); logout(); }
 
     Timer {
         interval: source.interval

@@ -1,0 +1,155 @@
+"""Checks of the packages themselves: metadata, settings, versions and what must not be in them."""
+
+import json
+import re
+import socket
+import subprocess
+import unittest
+from collections import defaultdict
+from xml.etree import ElementTree
+
+from common import ROOT, WIDGETS
+
+KCFG = "{http://www.kde.org/standards/kcfg/1.0}"
+SHARED = ROOT / "shared/ui"
+# https://develop.kde.org/docs/plasma/widget/properties/
+CATEGORIES = {"Accessibility", "Application Launchers", "Astronomy", "Date and Time", "Development Tools", "Education",
+              "Environment and Weather", "Examples", "File System", "Fun and Games", "Graphics", "Language", "Mapping",
+              "Multimedia", "Online Services", "System Information", "Utilities", "Windows and Tasks"}
+# Settings that widgets without bars or plain numbers leave out, see optionalSetting in NeonCore
+OPTIONAL = {"barStyle", "numberStyle", "metricOrder"}
+
+
+def plugin(widget):
+    return json.loads((widget / "metadata.json").read_text())["KPlugin"]
+
+
+def entries(widget):
+    """Name -> (type, default, min, max) of every setting."""
+    found = {}
+    for entry in ElementTree.parse(widget / "contents/config/main.xml").iter(KCFG + "entry"):
+        found[entry.get("name")] = (entry.get("type"), *(entry.findtext(KCFG + k) for k in ("default", "min", "max")))
+    return found
+
+
+def sources(widget):
+    """File name -> text of the QML in a widget's package."""
+    files = {f.name: f for f in SHARED.glob("*.qml")} | {f.name: f for f in (widget / "contents/ui").glob("*.qml")}
+    if not (widget / "contents/ui/metrics.js").exists():
+        del files["configOrder.qml"]
+    return {name: f.read_text() for name, f in files.items()}
+
+
+def tracked_files():
+    out = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
+                         capture_output=True, check=True)
+    return [f for name in out.stdout.decode().split("\0") if name and (f := ROOT / name).is_file()]
+
+
+class Metadata(unittest.TestCase):
+    def test_fields(self):
+        for widget in WIDGETS:
+            with self.subTest(widget.name):
+                data = json.loads((widget / "metadata.json").read_text())
+                info = data["KPlugin"]
+                self.assertEqual(info["Id"], "io.github.pgaetani." + widget.name.replace("-", ""))
+                self.assertEqual(data["KPackageStructure"], "Plasma/Applet")
+                self.assertRegex(data["X-Plasma-API-Minimum-Version"], r"^6\.\d+$")
+                self.assertEqual(info["License"], "GPL-3.0-or-later")
+                self.assertIn(info["Category"], CATEGORIES)
+                for key in ("Name", "Description", "Icon", "Authors"):
+                    self.assertTrue(info[key], key)
+
+    def test_one_version(self):
+        versions = {plugin(w)["Version"] for w in WIDGETS}
+        self.assertEqual(len(versions), 1, versions)
+        self.assertRegex(versions.pop(), r"^\d+\.\d+\.\d+$")
+
+    def test_settings_pages_exist(self):
+        for widget in [*WIDGETS, ROOT / "template"]:
+            pages = re.findall(r'source: "(\w+\.qml)"', (widget / "contents/config/config.qml").read_text())
+            self.assertTrue(pages)
+            for page in pages:
+                self.assertIn(page, sources(widget), widget.name)
+
+
+class Settings(unittest.TestCase):
+    def test_used_and_declared(self):
+        """The QML linter doesn't know the settings, so a misspelt one would go unnoticed."""
+        for widget in [*WIDGETS, ROOT / "template"]:
+            declared, used, optional, pages = set(entries(widget)), set(), set(), set()
+            for text in sources(widget).values():
+                used |= set(re.findall(r"(?:Plasmoid\.configuration|(?<![\w.])cfg|root\.cfg)\.(\w+)\b(?!\()", text))
+                optional |= set(re.findall(r'optionalSetting\("(\w+)"', text))
+                pages |= {k for k in re.findall(r"\bcfg_(\w+)", text) if not k.endswith("Default")}
+            with self.subTest(widget.name):
+                self.assertEqual(used - declared, set(), "read, but not in main.xml")
+                self.assertEqual(pages - declared - OPTIONAL, set(), "on a settings page, but not in main.xml")
+                self.assertEqual(declared - used - optional, declared & {"teamName"}, "in main.xml, but never read")
+                self.assertLessEqual(optional, OPTIONAL)
+
+    def test_defaults_are_in_range(self):
+        for widget in [*WIDGETS, ROOT / "template"]:
+            for name, (kind, default, low, high) in entries(widget).items():
+                with self.subTest(widget=widget.name, setting=name):
+                    if kind == "Int":
+                        self.assertLessEqual(int(low or default), int(default))
+                        self.assertLessEqual(int(default), int(high or default))
+                    elif kind == "Bool":
+                        self.assertIn(default, ("true", "false"))
+                    elif kind == "Color":
+                        self.assertRegex(default, r"^#[0-9a-f]{6}$")
+
+    def test_reset_covers_the_page(self):
+        """Each cfg_x on a page with "Reset to Defaults" has a cfg_xDefault and is in settingKeys."""
+        for file in [*SHARED.glob("config*.qml"), *ROOT.glob("*/contents/ui/config*.qml")]:
+            text = file.read_text()
+            keys = re.search(r"settingKeys: \[(.*?)\]", text, re.S)
+            if not keys:
+                continue
+            with self.subTest(str(file.relative_to(ROOT))):
+                declared = set(re.findall(r"^    property .*?\bcfg_(\w+)", text, re.M))
+                names = {n for n in declared if not n.endswith("Default")}
+                self.assertEqual(names, set(re.findall(r'"(\w+)"', keys[1])))
+                self.assertEqual({n + "Default" for n in names}, declared - names)
+
+    def test_appearance_is_the_same_everywhere(self):
+        reference = entries(ROOT / "template")
+        keys = set(re.findall(r'"(\w+)"', re.search(r"settingKeys: \[(.*?)\]", (SHARED / "configAppearance.qml").read_text())[1]))
+        for widget in WIDGETS:
+            own = entries(widget)
+            for key in keys - {"barStyle", "numberStyle", "fontFamily"}:
+                self.assertEqual(own[key][0], reference[key][0], f"{widget.name} {key}")
+                self.assertEqual(own[key][2:], reference[key][2:], f"{widget.name} {key}")
+
+
+class Privacy(unittest.TestCase):
+    """The repository is public: nothing in it may describe the system it was made on."""
+
+    PATTERNS = {
+        "home folder": re.compile(r"/home/(?!user\b)\w+"),
+        "private address": re.compile(r"\b(?:192\.168|10\.\d+|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b"),
+        "e-mail address": re.compile(r"\b[\w.+-]+@(?!example\.)(?!users\.noreply\.github\.com)(?:[\w-]+\.)+[a-z]{2,}\b"),
+        "private key": re.compile(r"BEGIN [A-Z ]*PRIVATE KEY"),
+        "token": re.compile(r"\b(?:ghp|gho|github_pat|glpat|xox[bp]|AKIA)[-_A-Za-z0-9]{12,}"),
+    }
+
+    def test_nothing_personal(self):
+        found = defaultdict(list)
+        host = socket.gethostname()
+        for file in tracked_files():
+            if file.name in ("LICENSE", "GPL-3.0-or-later.txt", "test_packages.py"):
+                continue
+            try:
+                text = file.read_text()
+            except UnicodeDecodeError:
+                continue
+            for name, pattern in self.PATTERNS.items():
+                found[name] += [f"{file.relative_to(ROOT)}: {m}" for m in pattern.findall(text)]
+            if len(host) > 5 and re.search(rf"\b{re.escape(host)}\b", text) and host != "localhost":
+                found["host name"].append(str(file.relative_to(ROOT)))
+        self.assertEqual({k: v for k, v in found.items() if v}, {})
+
+
+if __name__ == "__main__":
+    unittest.main()
