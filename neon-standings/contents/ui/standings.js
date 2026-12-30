@@ -1,8 +1,11 @@
+// SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 .pragma library
 
 // ESPN's public web endpoint. It needs no key, but is unofficial.
 const API = "https://site.api.espn.com/apis/v2/sports/soccer/";
-const USER_AGENT = "neon-standings/0.1.0";
+const USER_AGENT = "neon-standings/0.1.0 (+https://github.com/pgaetani/neon-kde-widgets-extra)";
 
 function address(league) { return API + encodeURIComponent(league) + "/standings"; }
 

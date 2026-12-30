@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Checks of the packages themselves: metadata, settings, versions and what must not be in them."""
 
 import json
@@ -5,6 +8,7 @@ import re
 import socket
 import subprocess
 import unittest
+import zipfile
 from collections import defaultdict
 from xml.etree import ElementTree
 
@@ -65,6 +69,35 @@ class Metadata(unittest.TestCase):
         self.assertEqual(len(versions), 1, versions)
         self.assertRegex(versions.pop(), r"^\d+\.\d+\.\d+$")
 
+    def test_user_agents(self):
+        """Services can see which version asks, and where to find its makers."""
+        count = 0
+        for file in [*ROOT.glob("neon-*/contents/ui/*"), *ROOT.glob("neon-*/contents/code/*.py")]:
+            for name, version, rest in re.findall(r'"[^"\n]*\b(neon-\w+)/([\d.]+\d)([^"\n]*)"', file.read_text()):
+                widget = file.relative_to(ROOT).parts[0]
+                self.assertEqual((name, version), (widget, plugin(ROOT / widget)["Version"]))
+                self.assertIn("+" + plugin(ROOT / widget)["Website"], rest)
+                count += 1
+        self.assertEqual(count, 5)
+
+    def test_credits(self):
+        for widget in [*WIDGETS, ROOT / "template"]:
+            info = plugin(widget)
+            self.assertEqual(info["OtherContributors"][0]["Name"], "sndpkiran")
+            self.assertTrue(info["BugReportUrl"].startswith(info["Website"]))
+
+    def test_packages(self):
+        out = subprocess.run([ROOT / "install.sh", "--package", "all"], capture_output=True, text=True, check=True)
+        files = [ROOT / line.strip() for line in out.stdout.splitlines()]
+        self.assertEqual(len(files), len(WIDGETS))
+        for file, widget in zip(files, WIDGETS):
+            names = zipfile.ZipFile(file).namelist()
+            with self.subTest(file.name):
+                for name in ("metadata.json", "LICENSE", "CREDITS.md", "contents/ui/main.qml", "contents/config/main.xml"):
+                    self.assertIn(name, names)
+                self.assertEqual("contents/ui/configOrder.qml" in names, (widget / "contents/ui/metrics.js").exists())
+                self.assertEqual([n for n in names if re.search(r"__pycache__|\.pyc|~$", n)], [])
+
     def test_settings_pages_exist(self):
         for widget in [*WIDGETS, ROOT / "template"]:
             pages = re.findall(r'source: "(\w+\.qml)"', (widget / "contents/config/config.qml").read_text())
@@ -115,7 +148,8 @@ class Settings(unittest.TestCase):
 
     def test_appearance_is_the_same_everywhere(self):
         reference = entries(ROOT / "template")
-        keys = set(re.findall(r'"(\w+)"', re.search(r"settingKeys: \[(.*?)\]", (SHARED / "configAppearance.qml").read_text())[1]))
+        page = (SHARED / "configAppearance.qml").read_text()
+        keys = set(re.findall(r'"(\w+)"', re.search(r"settingKeys: \[(.*?)\]", page)[1]))
         for widget in WIDGETS:
             own = entries(widget)
             for key in keys - {"barStyle", "numberStyle", "fontFamily"}:

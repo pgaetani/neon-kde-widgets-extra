@@ -1,8 +1,11 @@
+// SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 .pragma library
 
 // Yahoo Finance's public web endpoints. They need no key, but are unofficial.
 const API = "https://query1.finance.yahoo.com/";
-const USER_AGENT = "neon-stocks/0.1.0";
+const USER_AGENT = "neon-stocks/0.1.0 (+https://github.com/pgaetani/neon-kde-widgets-extra)";
 
 // Periods for the graphs, and the time between their points
 const RANGES = [

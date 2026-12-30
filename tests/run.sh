@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Run all tests. Needs Python 3, Qt 6 (qmltestrunner) and Plasma 6's QML modules.
 #   tests/run.sh             everything
 #   tests/run.sh python      only the Python tests

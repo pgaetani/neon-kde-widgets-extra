@@ -1,10 +1,12 @@
+// SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 .pragma library
 
 // Transitous, a free community-run service: https://transitous.org/api/
 const API = "https://api.transitous.org/api/";
-// Their usage policy asks for the application, its version and a way to reach its
-// developers. Add the repository's address here when publishing.
-const USER_AGENT = "neon-departures/0.1.0";
+// Their usage policy asks for the application, its version and a way to reach its developers.
+const USER_AGENT = "neon-departures/0.1.0 (+https://github.com/pgaetani/neon-kde-widgets-extra)";
 
 // What the settings call a mode -> the API's names, and the tag shown on the board
 const MODES = [

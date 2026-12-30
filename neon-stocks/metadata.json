@@ -9,10 +9,18 @@
                 "Name": "pgaetani"
             }
         ],
+        "OtherContributors": [
+            {
+                "Name": "sndpkiran",
+                "Task": "Neon KDE Widgets, which this widget's design and shared code are based on",
+                "Website": "https://github.com/sndpkiran/neon-kde-widgets"
+            }
+        ],
         "Category": "Online Services",
         "License": "GPL-3.0-or-later",
         "Version": "0.1.0",
-        "EnabledByDefault": true
+        "Website": "https://github.com/pgaetani/neon-kde-widgets-extra",
+        "BugReportUrl": "https://github.com/pgaetani/neon-kde-widgets-extra/issues"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0"

@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 sndpkiran <https://github.com/sndpkiran/neon-kde-widgets>
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Based on neon-kde-widgets by sndpkiran, changed since December 2026.
+
 # Build, install, update or remove these widgets for the current user.
 # Adapted from https://github.com/sndpkiran/neon-kde-widgets
 # Run ./install.sh --help for usage.
@@ -40,6 +46,7 @@ With no widget names, you'll be asked which ones to use.
 Options:
   -r, --remove     Uninstall the given widgets instead of installing them
   -b, --build      Only assemble the widgets into build/, don't install
+  -p, --package    Make .plasmoid files in dist/, to share or install elsewhere
   -l, --list       Show the widgets and whether they're installed
   -s, --restart    Restart the Plasma desktop afterwards without asking
   -h, --help       Show this help
@@ -65,13 +72,38 @@ build() {
     local out="build/neon-$1"
     rm -rf "$out"
     mkdir -p "$out/contents/ui"
-    cp -r shared/ui/. "$out/contents/ui/"
-    cp -r "neon-$1/." "$out/"
-    cp LICENSE "$out/"
+    cp -R shared/ui/. "$out/contents/ui/"
+    cp -R "neon-$1/." "$out/"
+    cp LICENSE CREDITS.md "$out/"
+    # Only for widgets with a fixed list of metrics
+    [ -e "$out/contents/ui/metrics.js" ] || rm "$out/contents/ui/configOrder.qml"
+    find "$out" -name __pycache__ -prune -exec rm -r {} +
+}
+
+# Pack build/neon-<name> as dist/neon-<name>-<version>.plasmoid, a zip file. The same
+# contents always give the same file, so that anyone can check a release's checksums.
+package() {
+    local out
+    out="dist/neon-$1-$(meta "$1" Version).plasmoid"
+    mkdir -p dist
+    python3 -I - "build/neon-$1" "$out" <<'EOF'
+import sys, zipfile
+from pathlib import Path
+
+root, out = Path(sys.argv[1]), sys.argv[2]
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as package:
+    for file in sorted(f for f in root.rglob("*") if f.is_file()):
+        info = zipfile.ZipInfo(file.relative_to(root).as_posix(), (1980, 1, 1, 0, 0, 0))
+        info.external_attr = 0o100644 << 16
+        info.compress_type = zipfile.ZIP_DEFLATED
+        package.writestr(info, file.read_bytes())
+EOF
+    echo "  $out"
 }
 
 is_installed() {
-    kpackagetool6 -t Plasma/Applet -l 2>/dev/null | grep -qxF "$1"
+    # Not grep -q: it stops reading at once, and the broken pipe would count as "no"
+    kpackagetool6 -t Plasma/Applet -l 2>/dev/null | grep -xF "$1" >/dev/null
 }
 
 list() {
@@ -87,6 +119,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         -r|--remove)  mode=remove ;;
         -b|--build)   mode=build ;;
+        -p|--package) mode=package ;;
         -l|--list)    mode=list ;;
         -s|--restart) restart=yes ;;
         -h|--help)    usage; exit 0 ;;
@@ -103,7 +136,7 @@ done
 
 [ ${#WIDGETS[@]} -gt 0 ] || die "no widgets yet. Create one with ./new-widget.sh"
 
-command -v kpackagetool6 >/dev/null 2>&1 \
+[ "$mode" = build ] || [ "$mode" = package ] || command -v kpackagetool6 >/dev/null 2>&1 \
     || die "kpackagetool6 not found. These widgets need KDE Plasma 6."
 
 if [ "$mode" = list ]; then
@@ -114,7 +147,7 @@ fi
 # ---- no widgets given: ask ----
 if [ ${#picked[@]} -eq 0 ]; then
     [ -t 0 ] || die "no widgets given. Run ./install.sh --help"
-    case "$mode" in remove) verb="uninstall" ;; build) verb="build" ;; *) verb="install or update" ;; esac
+    case "$mode" in remove) verb="uninstall" ;; build) verb="build" ;; package) verb="package" ;; *) verb="install or update" ;; esac
     printf '%sNeon KDE Widgets Extra%s\n\n' "$B" "$R"
     i=1
     for w in "${WIDGETS[@]}"; do
@@ -148,6 +181,10 @@ done
 
 if [ "$mode" = build ]; then
     for w in "${todo[@]}"; do build "$w"; echo "  build/neon-$w"; done
+    exit 0
+fi
+if [ "$mode" = package ]; then
+    for w in "${todo[@]}"; do build "$w"; package "$w"; done
     exit 0
 fi
 
@@ -202,9 +239,11 @@ if [ "$restart" = yes ]; then
         printf '%sPlasma restarted.%s\n' "$G" "$R"
     elif command -v kquitapp6 >/dev/null 2>&1 && command -v kstart >/dev/null 2>&1; then
         kquitapp6 plasmashell >/dev/null 2>&1 || true
-        kstart plasmashell >/dev/null 2>&1 \
-            && printf '%sPlasma restarted.%s\n' "$G" "$R" \
-            || { printf '%sCouldn'\''t restart Plasma.%s Log out and back in to load the changes.\n' "$Y" "$R"; exit 1; }
+        if ! kstart plasmashell >/dev/null 2>&1; then
+            printf '%sCouldn'\''t restart Plasma.%s Log out and back in to load the changes.\n' "$Y" "$R"
+            exit 1
+        fi
+        printf '%sPlasma restarted.%s\n' "$G" "$R"
     else
         printf '%sCouldn'\''t restart Plasma.%s Log out and back in to load the changes.\n' "$Y" "$R"
         exit 1

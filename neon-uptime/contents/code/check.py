@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Check whether services are up, remember it, and print the results as one line of JSON.
 
     check.py [--period 3h|24h|7d|30d] [--timeout SECONDS] [--any-certificate] TARGET...
@@ -34,6 +37,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+USER_AGENT = "neon-uptime/0.1.0 (+https://github.com/pgaetani/neon-kde-widgets-extra)"
 RETRY_AFTER = 1                 # seconds
 SLOT = 300                      # seconds; the history is kept as totals per slot
 KEEP = 32 * 86400               # seconds of history
@@ -54,7 +58,7 @@ class Unknown(Exception):
 # ---------- checks: return the response time in ms ----------
 
 def check_http(url, timeout, context):
-    request = urllib.request.Request(url, headers={"User-Agent": "neon-uptime/0.1", "Cache-Control": "no-cache"})
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Cache-Control": "no-cache"})
     opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=context))
     start = time.monotonic()
     try:

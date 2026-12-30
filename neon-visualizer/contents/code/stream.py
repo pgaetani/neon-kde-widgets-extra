@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Run cava and pass its bars on to the widget over a local WebSocket.
 
     stream.py --port N --token T [--bands N] [--fps N] ...

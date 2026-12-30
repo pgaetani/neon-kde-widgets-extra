@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 import gzip
 import json
 import subprocess
@@ -85,7 +88,8 @@ class Downloading(unittest.TestCase):
                 "/file": "HTTP_302", "/none": "HTTP_404"}
         with Server(pages) as server:
             urls = [server.url + path for path in want] + ["file:///etc/passwd", "http://127.0.0.1:1/"]
-            out = subprocess.run([sys.executable, "-I", ROOT / SCRIPT, "5", *urls], capture_output=True, text=True, timeout=30)
+            out = subprocess.run([sys.executable, "-I", ROOT / SCRIPT, "5", *urls],
+                                 capture_output=True, text=True, timeout=30)
         replies = json.loads(out.stdout)
         self.assertEqual([r["url"] for r in replies], urls)
         self.assertEqual([r["error"] for r in replies], [*want.values(), "BAD_ADDRESS", "OFFLINE"])

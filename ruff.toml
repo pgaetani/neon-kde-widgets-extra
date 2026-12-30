@@ -1,0 +1,10 @@
+line-length = 125
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "B", "I", "UP", "S"]
+# Subprocesses, web addresses and temporary files are what these scripts are for
+ignore = ["S310", "S603", "S607", "B905"]
+
+[lint.per-file-ignores]
+"tests/**" = ["S", "E402"]

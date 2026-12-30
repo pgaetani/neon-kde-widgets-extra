@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import QtQuick
 
 // One ksystemstats sensor. List the available IDs with `kstatsviewer --list`.

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Fetch RSS / Atom feeds and print their headlines as one line of JSON.
 
     fetch.py <headlines per feed> <url>...
@@ -48,7 +51,7 @@ def download(url):
     if not re.match(r"https?://", url, re.I):
         raise FeedError("BAD_ADDRESS")
     request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; neon-rss/0.1)",
+        "User-Agent": "Mozilla/5.0 (compatible; neon-rss/0.1.0; +https://github.com/pgaetani/neon-kde-widgets-extra)",
         "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5",
         "Accept-Encoding": "gzip",
     })
@@ -74,7 +77,7 @@ def parse_xml(data):
     if b"<!ENTITY" in data:
         raise FeedError("NOT_A_FEED")
     try:
-        return ElementTree.fromstring(data.strip())
+        return ElementTree.fromstring(data.strip())  # noqa: S314 (entities are refused above)
     except (ElementTree.ParseError, ValueError, LookupError):
         pass
     # Second try, repairing what real feeds get wrong: HTML entities, stray "&",
@@ -98,7 +101,7 @@ def parse_xml(data):
     parts = re.split(r"(<!\[CDATA\[.*?\]\]>)", text, flags=re.S)
     parts[::2] = [re.sub(r"&(?!#)(?:(\w+);)?", entity, part) for part in parts[::2]]
     try:
-        return ElementTree.fromstring("".join(parts).strip())
+        return ElementTree.fromstring("".join(parts).strip())  # noqa: S314
     except (ElementTree.ParseError, ValueError):
         raise FeedError("NOT_A_FEED") from None
 
@@ -136,7 +139,7 @@ def timestamp(text):
 def link_of(item, ns, base):
     if ns == ATOM:
         links = item.findall(ns + "link")
-        best = next((l for l in links if l.get("rel", "alternate") == "alternate"), None)
+        best = next((x for x in links if x.get("rel", "alternate") == "alternate"), None)
         link = best.get("href", "") if best is not None else ""
     else:
         link = text_of(item.find(ns + "link")).strip()

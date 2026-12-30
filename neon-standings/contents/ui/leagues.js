@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 .pragma library
 
 // Competitions with a table that ESPN keeps up to date, as [code, name] by country or region.

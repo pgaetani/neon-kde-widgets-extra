@@ -59,7 +59,7 @@ Search for stations and stops in the widget's settings. All of them share one bo
 
 Times are the planned ones, with the delay in minutes next to them. Minutes until departure are dimmed when they come from the timetable only, and take the warning color when it's time to go. Narrow widgets leave out columns. In a panel, the widget shows the next departures and a click opens the board.
 
-The data comes from [Transitous](https://transitous.org), a free community-run service that needs no account or key, and [its sources](https://transitous.org/sources/). It was made with the Netherlands in mind, but covers many other countries too. The service is for non-commercial, open-source use and has no uptime guarantee. It receives the stops you follow and the text of your searches, so it can tell roughly where you travel.
+The data comes from [Transitous](https://transitous.org), a free community-run service that needs no account or key, and [its sources](https://transitous.org/sources/); stops and places are © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. It was made with the Netherlands in mind, but covers many other countries too. The service is for non-commercial, open-source use and has no uptime guarantee. It receives the stops you follow and the text of your searches, so it can tell roughly where you travel.
 
 ### Neon Standings
 
@@ -164,4 +164,8 @@ Plasma packages can't share files, so `install.sh` and `preview.sh` merge `share
 
 ## License
 
-[GPL-3.0-or-later](LICENSE), like the original. The files in `shared/ui/`, the template's settings and `install.sh` are based on neon-kde-widgets.
+[GPL-3.0-or-later](LICENSE), like the original.
+
+## Credits
+
+Built on [Neon KDE Widgets](https://github.com/sndpkiran/neon-kde-widgets) by sndpkiran, which the look, the shared code, the settings and the installer are based on. This is an independent project: it isn't made or endorsed by sndpkiran, KDE, or the services the widgets use. See [CREDITS.md](CREDITS.md) for all sources.

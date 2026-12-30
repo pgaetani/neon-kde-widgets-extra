@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2026 sndpkiran <https://github.com/sndpkiran/neon-kde-widgets>
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Taken from neon-kde-widgets by sndpkiran.
+
 import QtQuick
 
 // style: 0 segmented, 1 solid, 2 thin line, 3 gradient

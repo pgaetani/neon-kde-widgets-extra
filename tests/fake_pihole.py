@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """A stand-in for Pi-hole 6's REST API, for the tests and for screenshots.
 
     fake_pihole.py [--port N]     prints the port it listens on, then serves until killed

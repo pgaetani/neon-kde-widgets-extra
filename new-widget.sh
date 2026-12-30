@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Create a new widget from template/.
 # Usage: ./new-widget.sh <name> ["Title"] ["Description"]
 
@@ -26,7 +29,7 @@ description=${3:-"Neon HUD-style $name monitor"}
 author="${NEON_AUTHOR:-neon-kde-widgets-extra contributors}"
 case "$title$description$author" in *[\"\\]*) die "quotes and backslashes aren't supported in the texts" ;; esac
 
-cp -r template "$dir"
+cp -R template "$dir"
 for f in "$dir/metadata.json" "$dir/contents/ui/main.qml"; do
     text=$(<"$f")
     text=${text//@ID@/"$ID_PREFIX.neon${name//-/}"}
