@@ -20,6 +20,7 @@ PlasmoidItem {
     fullRepresentation: NeonMetricView { host: neon }
     toolTipMainText: Plasmoid.title
     toolTipSubText: neon.summary
+    toolTipTextFormat: Text.PlainText
 
     Plasmoid.contextualActions: [
         PlasmaCore.Action {

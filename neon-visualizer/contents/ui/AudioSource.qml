@@ -40,7 +40,8 @@ Item {
             return;
         const token = Array.from({ length: 4 }, () => Math.random().toString(36).slice(2)).join("");
         socket.expect(token);
-        // Everyone on this computer can see the arguments of a program, but not its environment
+        // Everyone on this computer can see the arguments of a program, but not its environment.
+        // Only the shell that starts it has the token among them, for a few milliseconds.
         command = "NEON_TOKEN=" + token + " exec python3 -I " + quote(script) + " --port=" + socket.port + " " + options;
         runner.connectSource(command);
     }

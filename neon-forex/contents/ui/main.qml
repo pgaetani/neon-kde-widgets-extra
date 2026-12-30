@@ -21,6 +21,7 @@ PlasmoidItem {
     fullRepresentation: NeonMetricView { host: neon }
     toolTipMainText: Plasmoid.title
     toolTipSubText: neon.summary
+    toolTipTextFormat: Text.PlainText
 
     // ---------- metrics ----------
     function changeText(series) {

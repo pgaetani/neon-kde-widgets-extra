@@ -7,7 +7,7 @@ Please report security problems privately, through **Security > Report a vulnera
 - Everything from the internet is shown as plain text, so it can't load images or run anything. Links only open if they start with `http://` or `https://`.
 - Feeds are downloaded and read in a separate process, with limits on time, size and memory.
 - Addresses and names are quoted before they're used in a command.
-- The Pi-hole password is kept in KWallet and only sent to the address it was entered for.
+- The Pi-hole password is kept in KWallet, per address, and only sent to the address it was saved for.
 - The visualizer's local port accepts one connection, from its own script, and then closes.
 - None of the widgets collect anything. They only contact the services you set up, plus the ones their README names as their source.
 

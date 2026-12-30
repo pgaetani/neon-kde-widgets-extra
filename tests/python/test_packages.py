@@ -194,6 +194,10 @@ class OutsideText(unittest.TestCase):
                     self.assertIn("textFormat: Text.PlainText", item)
         self.assertGreater(count, 40)
 
+    def test_tooltips(self):
+        for widget in [*WIDGETS, ROOT / "template"]:
+            self.assertIn("toolTipTextFormat: Text.PlainText", (widget / "contents/ui/main.qml").read_text(), widget.name)
+
     def test_controls(self):
         """Buttons and lists can't be told to show plain text: NeonConfigPage.plain() takes care of it."""
         ours = re.compile(r"i18n\(|leagues\.|page\.(plain|choices|modeNames)"

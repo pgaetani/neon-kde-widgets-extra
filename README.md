@@ -19,7 +19,7 @@ Requires KDE Plasma 6. The original widgets are not needed, and both sets can be
 
 ### Neon Pi-hole
 
-Set the address and, if your Pi-hole has one, an app password in the widget's settings. The password is kept in KWallet, and only ever sent to the address it was entered for. If you don't use KWallet, you can choose to keep it unencrypted in Plasma's settings instead. While there's no connection the widget shows `NO SIGNAL` and the reason, such as `// OFFLINE`, `// WRONG_PASSWORD` or `// KWALLET_LOCKED`; for the last one, right-click the widget and choose **Open KWallet**.
+Set the address and, if your Pi-hole has one, an app password in the widget's settings. The password is kept in KWallet, and only ever sent to the address it was saved for. If you don't use KWallet, you can choose to keep it unencrypted in Plasma's settings instead. While there's no connection the widget shows `NO SIGNAL` and the reason, such as `// OFFLINE`, `// WRONG_PASSWORD` or `// KWALLET_LOCKED`; for the last one, right-click the widget and choose **Open KWallet**.
 
 ### Neon RSS
 
