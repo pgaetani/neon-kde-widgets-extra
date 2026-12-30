@@ -99,7 +99,7 @@ class Metadata(unittest.TestCase):
                 if shutil.which("msgfmt"):
                     self.assertIn(f"contents/locale/nl/LC_MESSAGES/plasma_applet_{plugin(widget)['Id']}.mo", names)
                 self.assertEqual("contents/ui/configOrder.qml" in names, (widget / "contents/ui/metrics.js").exists())
-                self.assertEqual([n for n in names if re.search(r"__pycache__|\.pyc|~$", n)], [])
+                self.assertEqual([n for n in names if re.search(r"__pycache__|\.pyc|~$|README|\.png$", n)], [])
 
     def test_settings_pages_exist(self):
         for widget in [*WIDGETS, ROOT / "template"]:
@@ -208,6 +208,48 @@ class OutsideText(unittest.TestCase):
                 shown = re.search(r"\b(?:text|model): (.*)", item)
                 with self.subTest(file=file.name, item=shown and shown[1]):
                     self.assertTrue(shown is None or ours.search(shown[1]), "can this come from outside?")
+
+
+class Documentation(unittest.TestCase):
+    @staticmethod
+    def anchors(file):
+        """The names GitHub gives to the headings of a page."""
+        text = re.sub(r"^```.*?^```", "", file.read_text(), flags=re.S | re.M)
+        titles = re.findall(r"^#+ (.*)$", text, re.M)
+        return {re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-") for title in titles}
+
+    def test_links(self):
+        """Links and pictures within the repository exist."""
+        count = 0
+        for file in (f for f in tracked_files() if f.suffix == ".md"):
+            for link in re.findall(r'\]\(([^)\s]+)\)|(?:src|href)="([^"]+)"', file.read_text()):
+                path, _, anchor = (link[0] or link[1]).partition("#")
+                if "://" in path:
+                    continue
+                count += 1
+                with self.subTest(file=str(file.relative_to(ROOT)), link=path + "#" + anchor):
+                    target = (file.parent / path).resolve() if path else file
+                    self.assertTrue(target.exists())
+                    if anchor:
+                        self.assertIn(anchor, self.anchors(target))
+        self.assertGreater(count, 30)
+
+    def test_every_widget_has_a_page(self):
+        readme = (ROOT / "README.md").read_text()
+        for widget in WIDGETS:
+            self.assertIn(f"{widget.name}/README.md", readme)
+            self.assertTrue((widget / "README.md").exists(), widget.name)
+
+    def test_pictures_have_no_metadata(self):
+        """Screenshot programs write the time, their name and sometimes more into a picture."""
+        pictures = [f for f in tracked_files() if f.suffix == ".png"]
+        self.assertTrue(pictures)
+        for file in pictures:
+            data, at, kinds = file.read_bytes(), 8, set()
+            while at < len(data):
+                kinds.add(data[at + 4:at + 8].decode())
+                at += 12 + int.from_bytes(data[at:at + 4], "big")
+            self.assertEqual(kinds & {"tEXt", "zTXt", "iTXt", "eXIf", "tIME"}, set(), file.name)
 
 
 class Privacy(unittest.TestCase):
