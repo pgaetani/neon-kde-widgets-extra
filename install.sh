@@ -75,6 +75,7 @@ build() {
     cp -R shared/ui/. "$out/contents/ui/"
     cp -R "neon-$1/." "$out/"
     cp LICENSE CREDITS.md "$out/"
+    rm -f "$out/README.md"  # its pictures and links only work in the repository
     # Only for widgets with a fixed list of metrics
     [ -e "$out/contents/ui/metrics.js" ] || rm "$out/contents/ui/configOrder.qml"
     find "$out" -name __pycache__ -prune -exec rm -r {} +
