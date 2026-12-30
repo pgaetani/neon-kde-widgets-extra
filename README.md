@@ -1,5 +1,10 @@
 # Neon KDE Widgets Extra
 
+[![CI](https://github.com/pgaetani/neon-kde-widgets-extra/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pgaetani/neon-kde-widgets-extra/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/pgaetani/neon-kde-widgets-extra?label=release&color=ff2bd6)](https://github.com/pgaetani/neon-kde-widgets-extra/releases)
+[![KDE Plasma 6](https://img.shields.io/badge/KDE%20Plasma-6-1d99f3?logo=kdeplasma&logoColor=white)](https://kde.org/plasma-desktop/)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-8a2be2)](LICENSE)
+
 Eight neon widgets for the KDE Plasma 6 desktop and panels: Pi-hole, news, exchange rates, stocks, departures, football tables, uptime and sound.
 
 ![All eight widgets on a purple desktop](docs/images/group.png)
