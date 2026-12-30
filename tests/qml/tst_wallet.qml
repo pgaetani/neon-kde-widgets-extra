@@ -5,7 +5,7 @@ import QtQuick
 import QtTest
 import "../../neon-pihole/contents/ui"
 
-Item {
+Root {
     id: root
 
     Component { id: fakeWallet; FakeWallet {} }

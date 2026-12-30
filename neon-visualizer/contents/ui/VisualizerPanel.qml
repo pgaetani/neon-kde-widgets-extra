@@ -49,7 +49,7 @@ MouseArea {
         visible: compact.offline
         anchors.centerIn: parent
         label: "AUDIO"
-        valueText: "NO SIGNAL"
+        valueText: i18n("NO SIGNAL")
         warn: true
         primary: compact.host.primary; accent: compact.host.accent; warning: compact.host.warning
         fontFamily: compact.host.fontFamily

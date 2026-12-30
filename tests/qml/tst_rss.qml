@@ -6,7 +6,7 @@ import QtTest
 import "../../neon-rss/contents/ui"
 import "../../neon-rss/contents/ui/playlist.js" as Playlist
 
-Item {
+Root {
     width: 600; height: 200
     function items(name, times) { return times.map(t => ({ title: name + t, link: "https://example.org/" + name + t, time: t, source: name })); }
     readonly property var feeds: [{ items: items("a", [30, 10]) }, { items: items("b", [40, 20, 5]) }]
@@ -31,7 +31,7 @@ Item {
         }
         function test_age() {
             const now = 1000000000000;
-            compare([0, 1e9 - 10, 1e9 - 120, 1e9 - 7200, 1e9 - 3 * 86400, 1e9 + 50].map(t => Playlist.age(t, now)).join(), ",NOW,2M,2H,3D,NOW");
+            compare([0, 1e9 - 10, 1e9 - 120, 1e9 - 7200, 1e9 - 3 * 86400, 1e9 + 50].map(t => Playlist.age(t, now)).join(), ",<1M,2M,2H,3D,<1M");
         }
     }
 

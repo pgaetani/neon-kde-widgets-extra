@@ -37,7 +37,7 @@ PlasmoidItem {
         for (const pair of pairs) {
             const series = source.rates[pair.key];
             if (!series) {
-                readings[pair.key] = { detail: source.errors[pair.key] ?? "CONNECTING…" };
+                readings[pair.key] = { detail: neon.say(source.errors[pair.key]) || i18n("CONNECTING…") };
                 continue;
             }
             const rate = series[series.length - 1];
@@ -64,13 +64,13 @@ PlasmoidItem {
         widget: root
         title: "FIN.FOREX"
         uniformRows: true
-        offlineText: root.problem
+        offlineText: say(root.problem)
         statusText: {
             if (root.failing)
-                return "OFFLINE";
+                return i18n("OFFLINE");
             if (Object.keys(source.rates).length === 0)
-                return root.pairs.length === 0 || Object.keys(source.errors).length > 0 ? "" : "CONNECTING…";
-            return root.cfg.showGraph ? "DAILY // " + root.cfg.graphDays + "D" : "DAILY";
+                return root.pairs.length === 0 || Object.keys(source.errors).length > 0 ? "" : i18n("CONNECTING…");
+            return root.cfg.showGraph ? i18n("DAILY") + " // " + root.cfg.graphDays + "D" : i18n("DAILY");
         }
         metricInfo: root.pairs.map(p => ({ key: p.key, name: p.key, label: p.key, short: p.key,
                                            chars: 7, kind: "number", panel: true }))

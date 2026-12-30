@@ -3,6 +3,10 @@
         "Id": "io.github.pgaetani.neondepartures",
         "Name": "Neon Departures",
         "Description": "Neon HUD-style departure board for trains, trams, buses, metros and ferries",
+        "Description[de]": "Abfahrtstafel im Neon-HUD-Stil für Züge, Straßenbahnen, Busse, U-Bahnen und Fähren",
+        "Description[es]": "Panel de salidas de estilo HUD de neón para trenes, tranvías, autobuses, metros y ferris",
+        "Description[it]": "Tabellone delle partenze in stile HUD al neon per treni, tram, autobus, metropolitane e traghetti",
+        "Description[nl]": "Vertrekbord in neon-HUD-stijl voor treinen, trams, bussen, metro's en veerboten",
         "Icon": "routeplanning",
         "Authors": [
             {

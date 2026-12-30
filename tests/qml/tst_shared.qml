@@ -7,7 +7,7 @@ import "../../shared/ui"
 import "../../shared/ui/order.js" as Order
 import "../../shared/ui/fit.js" as Fit
 
-Item {
+Root {
     width: 800; height: 800
 
     TestCase {
@@ -137,6 +137,21 @@ Item {
         }
     }
 
+    NeonNoSignal {
+        id: message
+        host: FakeHost { offlineText: "A_VERY_LONG_REASON_THAT_NEEDS_MORE_ROOM_THAN_THERE_IS" }
+        width: 200; height: 200
+        function i18n(text) { return "KEIN EINZIGES SIGNAL"; }
+    }
+    TestCase {
+        name: "NeonNoSignal"
+        when: windowShown
+        function test_fits() {
+            for (const text of message.children[0].children)
+                verify(text.contentWidth <= message.width, text.text);
+        }
+    }
+
     SegmentBar { id: bar; width: 200; height: 10; u: 10 }
     CompactStat { id: stat; label: "FIN.STOCKS"; valueText: "NO SIGNAL"; pixelSize: 20 }
     TestCase {
@@ -149,6 +164,18 @@ Item {
             stat.room = 80;
             verify(stat.size < 20);
             tryVerify(() => stat.width <= 80, 1000);
+        }
+        function test_stacked() {
+            stat.room = Infinity;
+            verify(!stat.stacked);
+            const height = stat.height;
+            stat.room = stat.oneLine * 0.9;     // a little smaller is fine
+            verify(!stat.stacked);
+            stat.room = stat.oneLine * 0.6;
+            verify(stat.stacked);
+            verify(stat.size > 20 * 0.6);
+            verify(stat.height > height);
+            verify(stat.width <= stat.room);
         }
     }
 

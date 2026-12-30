@@ -141,7 +141,7 @@ Set `kind` in `metrics.js`:
 
 The fields a metric can return are documented at the top of `shared/ui/NeonCore.qml`.
 
-When a data source fails completely, set `offlineText` on `NeonCore` (e.g. `"OFFLINE"`) to replace the metrics with the `NO SIGNAL` screen.
+When a data source fails completely, set `offlineText` on `NeonCore` (e.g. to `neon.say("OFFLINE")`) to replace the metrics with the `NO SIGNAL` screen.
 
 ### Widgets that aren't a list of metrics
 

@@ -129,8 +129,9 @@ function upcoming(stops, boards, now, withCancelled) {
 
 // ---------- texts ----------
 
+// "" = now
 function countdown(minutes) {
-    return minutes < 1 ? "NOW" : minutes < 60 ? minutes + "m"
+    return minutes < 1 ? "" : minutes < 60 ? minutes + "m"
          : Math.floor(minutes / 60) + "h" + String(minutes % 60).padStart(2, "0");
 }
 function delayText(d) {

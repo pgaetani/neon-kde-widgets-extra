@@ -43,8 +43,8 @@ PlasmoidItem {
     readonly property string stateDetail: {
         const seconds = pihole.blocking?.timer;
         if (typeof seconds === "number")
-            return (blockingOff ? "BACK ON IN " : "OFF IN ") + duration(seconds);
-        return blockingOff ? "NOT BLOCKING" : pihole.lastBlocked ? "LAST " + pihole.lastBlocked : "";
+            return blockingOff ? i18n("BACK ON IN %1", duration(seconds)) : i18n("OFF IN %1", duration(seconds));
+        return blockingOff ? i18n("NOT BLOCKING") : pihole.lastBlocked ? i18nc("last blocked domain", "LAST %1", pihole.lastBlocked) : "";
     }
 
     // Pi-hole's 10-minute slots, joined into half hours and converted to queries per minute.
@@ -79,20 +79,21 @@ PlasmoidItem {
     // Totals cover the last 24 hours, like on Pi-hole's own dashboard
     function readMetrics() {
         const q = queries, c = clients, g = gravity;
-        const waiting = q ? "" : "CONNECTING…";
+        const waiting = q ? "" : i18n("CONNECTING…");
+        const on = i18nc("blocking, max 4 letters", "ON"), off = i18nc("blocking, max 4 letters", "OFF");
         const share = part => q ? (q.total > 0 ? part / q.total * 100 : 0) : NaN;
         const percent = v => isNaN(v) ? "--%" : v.toFixed(1) + "%";
         const blockedShare = share(q?.blocked), cachedShare = share(q?.cached);
         return {
             status: {
-                value: mode === "" ? "--" : mode === "enabled" ? "ON" : mode === "disabled" ? "OFF" : "ERR",
+                value: mode === "" ? "--" : mode === "enabled" ? on : mode === "disabled" ? off : "ERR",
                 detail: waiting || stateDetail,
-                options: ["ON", "OFF"],
+                options: [on, off],
                 warn: blockingOff, crit: mode === "failed"
             },
             rate: {
                 value: isNaN(rate) ? "--/min" : rate.toFixed(rate < 10 ? 1 : 0) + "/min",
-                detail: waiting || "PEAK " + ratePeak.toFixed(ratePeak < 10 ? 1 : 0),
+                detail: waiting || i18n("PEAK %1", ratePeak.toFixed(ratePeak < 10 ? 1 : 0)),
                 number: rate, max: neon.niceCeil(Math.max(10, ratePeak))
             },
             blocked: {
@@ -104,16 +105,16 @@ PlasmoidItem {
                 detail: waiting || count(q.cached) + " / " + count(q.total)
             },
             history: {
-                chart: { points: historyPoints, slot: historySlot, hours: 24, lineTitle: "QUERIES/MIN", barTitle: "BLOCKED" }
+                chart: { points: historyPoints, slot: historySlot, hours: 24, lineTitle: i18n("QUERIES/MIN"), barTitle: i18n("BLOCKED") }
             },
             clients: {
                 value: c ? String(c.active) : "--", number: c?.active, max: Math.max(1, c?.total ?? 1),
-                detail: waiting || "OF " + c.total + " KNOWN"
+                detail: waiting || i18nc("of the known clients", "OF %1 KNOWN", c.total)
             },
             gravity: {
                 value: g ? shortCount(g.domains_being_blocked) : "--",
                 digits: g ? count(g.domains_being_blocked) : "",
-                detail: waiting || (g.last_update > 0 ? "AGE " + age(g.last_update) : "")
+                detail: waiting || (g.last_update > 0 ? i18nc("of the blocklist", "AGE %1", age(g.last_update)) : "")
             }
         };
     }
@@ -122,9 +123,9 @@ PlasmoidItem {
         id: neon
         widget: root
         title: "NET.PIHOLE"
-        offlineText: credentials.problem || pihole.problem
-        statusText: offlineText ? "OFFLINE" : (!pihole.stats ? "CONNECTING…" : root.blockingOff ? "BLOCKING OFF"
-                    : "LIVE // " + (updateInterval / 1000).toFixed(updateInterval % 1000 ? 1 : 0) + "s")
+        offlineText: say(credentials.problem || pihole.problem)
+        statusText: offlineText ? i18n("OFFLINE") : (!pihole.stats ? i18n("CONNECTING…") : root.blockingOff ? i18n("BLOCKING OFF")
+                    : i18n("LIVE") + " // " + (updateInterval / 1000).toFixed(updateInterval % 1000 ? 1 : 0) + "s")
         metricInfo: Metrics.list
         shown: ({
             status: root.cfg.showStatus, rate: root.cfg.showRate, blocked: root.cfg.showBlocked,

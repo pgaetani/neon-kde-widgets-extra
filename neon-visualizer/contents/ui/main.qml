@@ -17,7 +17,7 @@ PlasmoidItem {
     compactRepresentation: VisualizerPanel { host: neon; look: settings; source: audio }
     fullRepresentation: VisualizerView { host: neon; look: settings; source: audio }
     toolTipMainText: Plasmoid.title
-    toolTipSubText: neon.offlineText ? "NO SIGNAL // " + neon.offlineText : neon.statusText
+    toolTipSubText: neon.offlineText ? neon.noSignal : neon.statusText
     toolTipTextFormat: Text.PlainText
 
     // What the views need besides the appearance settings in NeonCore
@@ -35,8 +35,8 @@ PlasmoidItem {
         id: neon
         widget: root
         title: "SND.VSLZR"
-        offlineText: audio.problem
-        statusText: offlineText ? "OFFLINE" : audio.silent ? "IDLE" : "LIVE // " + audio.bands + " BND"
+        offlineText: say(audio.problem)
+        statusText: offlineText ? i18n("OFFLINE") : audio.silent ? i18nc("no sound", "IDLE") : i18n("LIVE") + " // " + audio.bands + " BND"
     }
 
     AudioSource {

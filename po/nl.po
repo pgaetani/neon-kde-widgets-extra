@@ -1,0 +1,1650 @@
+# Dutch translation of Neon KDE Widgets Extra.
+# SPDX-FileCopyrightText: 2026 pgaetani <https://github.com/pgaetani/neon-kde-widgets-extra>
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: neon-kde-widgets-extra\n"
+"Report-Msgid-Bugs-To: https://github.com/pgaetani/neon-kde-widgets-extra/issues\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: neon-departures/contents/config/config.qml
+#: neon-forex/contents/config/config.qml neon-pihole/contents/config/config.qml
+#: neon-rss/contents/config/config.qml
+#: neon-standings/contents/config/config.qml
+#: neon-stocks/contents/config/config.qml
+#: neon-uptime/contents/config/config.qml
+#: neon-visualizer/contents/config/config.qml
+msgid "Appearance"
+msgstr "Uiterlijk"
+
+#: neon-departures/contents/config/config.qml
+msgid "Stops"
+msgstr "Haltes"
+
+#: neon-departures/contents/ui/BoardPanel.qml
+#: neon-rss/contents/ui/TickerPanel.qml
+#: neon-standings/contents/ui/StandingsPanel.qml
+#: neon-uptime/contents/ui/UptimePanel.qml
+#: neon-visualizer/contents/ui/VisualizerPanel.qml shared/ui/NeonCore.qml
+#: shared/ui/NeonNoSignal.qml shared/ui/NeonPanelView.qml
+msgid "NO SIGNAL"
+msgstr "GEEN SIGNAAL"
+
+#: neon-departures/contents/ui/BoardPanel.qml
+#: neon-departures/contents/ui/BoardView.qml
+msgctxt "a departure, max 5 letters"
+msgid "NOW"
+msgstr "NU"
+
+#: neon-departures/contents/ui/BoardView.qml
+msgctxt "cancelled departure, max 5 letters"
+msgid "CANC"
+msgstr "VERV."
+
+#: neon-departures/contents/ui/BoardView.qml
+#: neon-departures/contents/ui/main.qml neon-forex/contents/ui/main.qml
+#: neon-pihole/contents/ui/main.qml neon-rss/contents/ui/TickerView.qml
+#: neon-rss/contents/ui/main.qml neon-standings/contents/ui/StandingsView.qml
+#: neon-standings/contents/ui/main.qml neon-stocks/contents/ui/main.qml
+msgid "CONNECTING…"
+msgstr "VERBINDEN…"
+
+#: neon-departures/contents/ui/BoardView.qml
+msgctxt "@title:column station or stop"
+msgid "FROM"
+msgstr "VAN"
+
+#: neon-departures/contents/ui/BoardView.qml
+msgctxt "@title:column minutes until departure, max 5 letters"
+msgid "IN"
+msgstr "OVER"
+
+#: neon-departures/contents/ui/BoardView.qml
+msgctxt "@title:column train or bus line, max 5 letters"
+msgid "LINE"
+msgstr "LIJN"
+
+#: neon-departures/contents/ui/BoardView.qml
+msgid "NO DEPARTURES"
+msgstr "GEEN VERTREKTIJDEN"
+
+#: neon-departures/contents/ui/BoardView.qml
+msgctxt "@title:column platform, max 5 letters"
+msgid "PLAT"
+msgstr "SPOOR"
+
+#: neon-departures/contents/ui/BoardView.qml
+msgctxt "@title:column of a departure, max 5 letters"
+msgid "TIME"
+msgstr "TIJD"
+
+#: neon-departures/contents/ui/BoardView.qml
+msgctxt "@title:column destination"
+msgid "TO"
+msgstr "NAAR"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "%1 min"
+msgstr "%1 min"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "All, or e.g. 2, 12, IC"
+msgstr "Alle, of bijv. 2, 12, IC"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "All, or part of the name"
+msgstr "Alle, of een deel van de naam"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Bus"
+msgstr "Bus"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Cancelled departures"
+msgstr "Vervallen ritten"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Data:"
+msgstr "Gegevens:"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Departures in a panel:"
+msgstr "Vertrektijden in een paneel:"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Ferry"
+msgstr "Veerboot"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Final stop:"
+msgstr "Eindhalte:"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Find a station or stop to add, e.g. Utrecht Centraal"
+msgstr "Zoek een station of halte om toe te voegen, bijv. Utrecht Centraal"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Include:"
+msgstr "Inclusief:"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Lines:"
+msgstr "Lijnen:"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Metro"
+msgstr "Metro"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Minutes until departure"
+msgstr "Minuten tot vertrek"
+
+#: neon-departures/contents/ui/configStops.qml
+#: neon-forex/contents/ui/configRates.qml neon-rss/contents/ui/configFeeds.qml
+#: neon-stocks/contents/ui/configStocks.qml
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Move down"
+msgstr "Omlaag verplaatsen"
+
+#: neon-departures/contents/ui/configStops.qml
+#: neon-forex/contents/ui/configRates.qml neon-rss/contents/ui/configFeeds.qml
+#: neon-stocks/contents/ui/configStocks.qml
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Move up"
+msgstr "Omhoog verplaatsen"
+
+#: neon-departures/contents/ui/configStops.qml
+#: neon-rss/contents/ui/configFeeds.qml
+msgid "Name"
+msgstr "Naam"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "No stops found"
+msgstr "Geen haltes gevonden"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "No stops yet."
+msgstr "Nog geen haltes."
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Only this stop"
+msgstr "Alleen deze halte"
+
+#: neon-departures/contents/ui/configStops.qml
+#: neon-forex/contents/ui/configRates.qml neon-rss/contents/ui/configFeeds.qml
+#: neon-stocks/contents/ui/configStocks.qml
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Remove"
+msgstr "Verwijderen"
+
+#: neon-departures/contents/ui/configStops.qml
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Searching…"
+msgstr "Zoeken…"
+
+#: neon-departures/contents/ui/configStops.qml
+#: neon-rss/contents/ui/configTicker.qml
+#: neon-stocks/contents/ui/configStocks.qml
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Show:"
+msgstr "Tonen:"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Stops within %1 m"
+msgstr "Haltes binnen %1 m"
+
+#: neon-departures/contents/ui/configStops.qml
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "The search didn't work. Check your connection and try again."
+msgstr "Het zoeken is mislukt. Controleer uw verbinding en probeer het opnieuw."
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Time to get there:"
+msgstr "Tijd om er te komen:"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Train"
+msgstr "Trein"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Tram"
+msgstr "Tram"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Transitous and its sources"
+msgstr "Transitous en zijn bronnen"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Update every (seconds):"
+msgstr "Bijwerken elke (seconden):"
+
+#: neon-departures/contents/ui/configStops.qml
+msgid "Where it leaves from, if there are several stops"
+msgstr "Vanaf welke halte, als er meerdere zijn"
+
+#: neon-departures/contents/ui/main.qml
+msgctxt "a departure"
+msgid "CANCELLED"
+msgstr "VERVALT"
+
+#: neon-departures/contents/ui/main.qml neon-pihole/contents/ui/main.qml
+#: neon-rss/contents/ui/main.qml neon-visualizer/contents/ui/main.qml
+#: shared/ui/NeonCore.qml
+msgid "LIVE"
+msgstr "LIVE"
+
+#. i18n: Keep these short and in capitals, with _ between the words
+#. Any widget
+#: neon-departures/contents/ui/main.qml neon-forex/contents/ui/main.qml
+#: neon-pihole/contents/ui/main.qml neon-rss/contents/ui/main.qml
+#: neon-standings/contents/ui/main.qml neon-stocks/contents/ui/main.qml
+#: neon-visualizer/contents/ui/main.qml po/codes.js
+msgid "OFFLINE"
+msgstr "OFFLINE"
+
+#: neon-departures/contents/ui/main.qml
+msgctxt "some stops don't work"
+msgid "PARTIAL"
+msgstr "GEDEELTELIJK"
+
+#: neon-departures/contents/ui/main.qml
+msgid "Refresh Departures"
+msgstr "Vertrektijden vernieuwen"
+
+#: neon-departures/contents/ui/main.qml neon-rss/contents/ui/main.qml
+#: neon-standings/contents/ui/main.qml
+msgctxt "old data"
+msgid "STALE"
+msgstr "VEROUDERD"
+
+#: neon-forex/contents/config/config.qml
+msgid "Rates"
+msgstr "Koersen"
+
+#: neon-forex/contents/ui/configRates.qml
+msgid "%1 days"
+msgstr "%1 dagen"
+
+#: neon-forex/contents/ui/configRates.qml
+msgid "%1 to %2"
+msgstr "%1 naar %2"
+
+#: neon-forex/contents/ui/configRates.qml
+msgid "Add Pair"
+msgstr "Paar toevoegen"
+
+#: neon-forex/contents/ui/configRates.qml
+msgid "Enter two currency codes, e.g. EUR and USD"
+msgstr "Vul twee valutacodes in, bijv. EUR en USD"
+
+#: neon-forex/contents/ui/configRates.qml
+msgid "From currency"
+msgstr "Van valuta"
+
+#: neon-forex/contents/ui/configRates.qml
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Graphs:"
+msgstr "Grafieken:"
+
+#: neon-forex/contents/ui/configRates.qml
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Over the whole period"
+msgstr "Over de hele periode"
+
+#: neon-forex/contents/ui/configRates.qml
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Period:"
+msgstr "Periode:"
+
+#: neon-forex/contents/ui/configRates.qml
+msgid "Rates come from frankfurter.dev, which combines the reference rates of central banks. They change about once a day and are not live market prices."
+msgstr "De koersen komen van frankfurter.dev, dat de referentiekoersen van centrale banken combineert. Ze veranderen ongeveer één keer per dag en zijn geen actuele marktprijzen."
+
+#: neon-forex/contents/ui/configRates.qml
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Show change:"
+msgstr "Verandering tonen:"
+
+#: neon-forex/contents/ui/configRates.qml
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Show history graphs"
+msgstr "Grafieken met het verloop tonen"
+
+#: neon-forex/contents/ui/configRates.qml
+msgid "Since the day before"
+msgstr "Sinds de dag ervoor"
+
+#: neon-forex/contents/ui/configRates.qml
+msgid "To currency"
+msgstr "Naar valuta"
+
+#: neon-forex/contents/ui/configRates.qml
+msgid "Unknown currency: %1"
+msgstr "Onbekende valuta: %1"
+
+#: neon-forex/contents/ui/configRates.qml neon-rss/contents/ui/configFeeds.qml
+#: neon-standings/contents/ui/configLeague.qml
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Update every (minutes):"
+msgstr "Bijwerken elke (minuten):"
+
+#: neon-forex/contents/ui/main.qml
+msgid "DAILY"
+msgstr "DAGELIJKS"
+
+#: neon-pihole/contents/config/config.qml
+msgid "Metrics"
+msgstr "Waarden"
+
+#: neon-pihole/contents/config/config.qml
+msgid "Order"
+msgstr "Volgorde"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "24-hour graph of all and blocked queries"
+msgstr "24-uursgrafiek van alle en geblokkeerde verzoeken"
+
+#: neon-pihole/contents/ui/configMetrics.qml neon-pihole/contents/ui/metrics.js
+msgid "Active clients"
+msgstr "Actieve apparaten"
+
+#: neon-pihole/contents/ui/configMetrics.qml neon-pihole/contents/ui/metrics.js
+msgid "Answered from cache"
+msgstr "Beantwoord uit de cache"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "App password:"
+msgstr "App-wachtwoord:"
+
+#: neon-pihole/contents/ui/configMetrics.qml neon-pihole/contents/ui/metrics.js
+msgid "Blocked queries"
+msgstr "Geblokkeerde verzoeken"
+
+#: neon-pihole/contents/ui/configMetrics.qml neon-pihole/contents/ui/metrics.js
+msgid "Blocking status"
+msgstr "Blokkeerstatus"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Blocklist:"
+msgstr "Blokkeerlijst:"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Connection"
+msgstr "Verbinding"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "KWallet isn't available, so the password can't be saved there."
+msgstr "KWallet is niet beschikbaar, dus het wachtwoord kan daar niet worden opgeslagen."
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Keep it unencrypted in Plasma's settings instead of in KWallet"
+msgstr "Onversleuteld in de instellingen van Plasma bewaren in plaats van in KWallet"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Last blocked domain"
+msgstr "Laatst geblokkeerd domein"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Live graph"
+msgstr "Live grafiek"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Needs Pi-hole 6. Create an app password in Pi-hole's web interface settings rather than using your login password. Leave empty if your Pi-hole has no password."
+msgstr "Vereist Pi-hole 6. Maak in de instellingen van de webinterface van Pi-hole een app-wachtwoord aan in plaats van uw inlogwachtwoord te gebruiken. Laat dit leeg als uw Pi-hole geen wachtwoord heeft."
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Network:"
+msgstr "Netwerk:"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Number of domains"
+msgstr "Aantal domeinen"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Pi-hole address:"
+msgstr "Pi-hole-adres:"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Queries per minute"
+msgstr "Verzoeken per minuut"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Queries:"
+msgstr "Verzoeken:"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Show on Widget"
+msgstr "Op widget tonen"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Status:"
+msgstr "Status:"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "The password isn't saved, because KWallet isn't open. Click the password field to open it, and apply again."
+msgstr "Het wachtwoord is niet opgeslagen, omdat KWallet niet open is. Klik op het wachtwoordveld om het te openen en pas opnieuw toe."
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Update every (ms):"
+msgstr "Bijwerken elke (ms):"
+
+#: neon-pihole/contents/ui/configMetrics.qml
+msgid "Updates"
+msgstr "Bijwerken"
+
+#: neon-pihole/contents/ui/main.qml
+msgctxt "of the blocklist"
+msgid "AGE %1"
+msgstr "%1 OUD"
+
+#: neon-pihole/contents/ui/main.qml
+msgid "BACK ON IN %1"
+msgstr "WEER AAN OVER %1"
+
+#: neon-pihole/contents/ui/main.qml
+msgid "BLOCKED"
+msgstr "GEBLOKKEERD"
+
+#: neon-pihole/contents/ui/main.qml
+msgid "BLOCKING OFF"
+msgstr "BLOKKEREN UIT"
+
+#: neon-pihole/contents/ui/main.qml
+msgctxt "last blocked domain"
+msgid "LAST %1"
+msgstr "LAATST %1"
+
+#: neon-pihole/contents/ui/main.qml
+msgid "NOT BLOCKING"
+msgstr "BLOKKEERT NIET"
+
+#: neon-pihole/contents/ui/main.qml
+msgctxt "of the known clients"
+msgid "OF %1 KNOWN"
+msgstr "VAN %1 BEKEND"
+
+#: neon-pihole/contents/ui/main.qml
+msgctxt "blocking, max 4 letters"
+msgid "OFF"
+msgstr "UIT"
+
+#: neon-pihole/contents/ui/main.qml
+msgid "OFF IN %1"
+msgstr "UIT OVER %1"
+
+#: neon-pihole/contents/ui/main.qml
+msgctxt "blocking, max 4 letters"
+msgid "ON"
+msgstr "AAN"
+
+#: neon-pihole/contents/ui/main.qml
+msgid "Open KWallet"
+msgstr "KWallet openen"
+
+#: neon-pihole/contents/ui/main.qml
+msgid "PEAK %1"
+msgstr "PIEK %1"
+
+#: neon-pihole/contents/ui/main.qml
+msgid "QUERIES/MIN"
+msgstr "VERZOEKEN/MIN"
+
+#: neon-pihole/contents/ui/metrics.js
+msgid "24-hour graph"
+msgstr "24-uursgrafiek"
+
+#: neon-pihole/contents/ui/metrics.js
+msgid "Domains on blocklist"
+msgstr "Domeinen op blokkeerlijst"
+
+#: neon-pihole/contents/ui/metrics.js
+msgid "Query rate"
+msgstr "Verzoeken per tijd"
+
+#: neon-rss/contents/config/config.qml
+msgid "Feeds"
+msgstr "Feeds"
+
+#: neon-rss/contents/config/config.qml
+msgid "Ticker"
+msgstr "Lichtkrant"
+
+#: neon-rss/contents/ui/configFeeds.qml
+msgid "Add Feed"
+msgstr "Feed toevoegen"
+
+#: neon-rss/contents/ui/configFeeds.qml
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Address"
+msgstr "Adres"
+
+#: neon-rss/contents/ui/configFeeds.qml
+msgid "Headlines per feed:"
+msgstr "Koppen per feed:"
+
+#: neon-rss/contents/ui/configFeeds.qml
+msgid "RSS or Atom addresses. The name is optional: without one, the feed's own title is shown."
+msgstr "RSS- of Atom-adressen. De naam is optioneel: zonder naam wordt de titel van de feed zelf getoond."
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Age"
+msgstr "Ouderdom"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Feed name"
+msgstr "Naam van de feed"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "In sequence, alternating between feeds"
+msgstr "Op volgorde, afwisselend tussen feeds"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "In sequence, one feed after the other"
+msgstr "Op volgorde, feed na feed"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "List of the latest headlines, if there's room"
+msgstr "Lijst met de nieuwste koppen, als er ruimte is"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Movement:"
+msgstr "Beweging:"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Newest first"
+msgstr "Nieuwste eerst"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "One headline at a time"
+msgstr "Eén kop tegelijk"
+
+#: neon-rss/contents/ui/configTicker.qml
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Order:"
+msgstr "Volgorde:"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Pause under the mouse pointer"
+msgstr "Pauzeren onder de muisaanwijzer"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Random"
+msgstr "Willekeurig"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Scroll continuously"
+msgstr "Doorlopend schuiven"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Scroll speed:"
+msgstr "Schuifsnelheid:"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Show each for (seconds):"
+msgstr "Toon elke kop (seconden):"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Smoothest scrolling (uses more power)"
+msgstr "Vloeiendst schuiven (verbruikt meer stroom)"
+
+#: neon-rss/contents/ui/configTicker.qml
+msgid "Width in a panel (pixels):"
+msgstr "Breedte in een paneel (pixels):"
+
+#: neon-rss/contents/ui/main.qml
+msgid "Refresh Feeds"
+msgstr "Feeds vernieuwen"
+
+#: neon-standings/contents/config/config.qml
+msgid "League"
+msgstr "Competitie"
+
+#: neon-standings/contents/ui/StandingsPanel.qml
+#: neon-standings/contents/ui/StandingsView.qml
+msgctxt "@title:column points, max 3 letters"
+msgid "PTS"
+msgstr "PNT"
+
+#: neon-standings/contents/ui/StandingsView.qml
+msgctxt "@title:column matches drawn, max 2 letters"
+msgid "D"
+msgstr "G"
+
+#: neon-standings/contents/ui/StandingsView.qml
+msgctxt "@title:column goals against, max 3 letters"
+msgid "GA"
+msgstr "DT"
+
+#: neon-standings/contents/ui/StandingsView.qml
+msgctxt "@title:column goal difference, max 3 letters"
+msgid "GD"
+msgstr "DS"
+
+#: neon-standings/contents/ui/StandingsView.qml
+msgctxt "@title:column goals scored, max 3 letters"
+msgid "GF"
+msgstr "DV"
+
+#: neon-standings/contents/ui/StandingsView.qml
+msgctxt "@title:column matches lost, max 2 letters"
+msgid "L"
+msgstr "V"
+
+#: neon-standings/contents/ui/StandingsView.qml
+msgctxt "@title:column matches played, max 2 letters"
+msgid "P"
+msgstr "GS"
+
+#: neon-standings/contents/ui/StandingsView.qml
+msgctxt "@title:column"
+msgid "TEAM"
+msgstr "TEAM"
+
+#: neon-standings/contents/ui/StandingsView.qml
+msgctxt "@title:column matches won, max 2 letters"
+msgid "W"
+msgstr "W"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Competition:"
+msgstr "Competitie:"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Country or region:"
+msgstr "Land of regio:"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Follow a team:"
+msgstr "Volg een team:"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Goal difference"
+msgstr "Doelsaldo"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Goals for and against"
+msgstr "Doelpunten voor en tegen"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Group:"
+msgstr "Groep:"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Loading the teams…"
+msgstr "Teams laden…"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "None"
+msgstr "Geen"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Places for qualification, promotion and relegation"
+msgstr "Plaatsen voor kwalificatie, promotie en degradatie"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Qualification and promotion:"
+msgstr "Kwalificatie en promotie:"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Show, if there's room:"
+msgstr "Tonen, als er ruimte is:"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "The followed team's, or the first"
+msgstr "Die van het gevolgde team, of de eerste"
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "The teams couldn't be loaded. Check your connection and try again."
+msgstr "De teams konden niet worden geladen. Controleer uw verbinding en probeer het opnieuw."
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "This competition has no table at the moment."
+msgstr "Deze competitie heeft op dit moment geen stand."
+
+#: neon-standings/contents/ui/configLeague.qml
+msgid "Won, drawn and lost"
+msgstr "Gewonnen, gelijk en verloren"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Argentina"
+msgstr "Argentinië"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Australia"
+msgstr "Australië"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Austria"
+msgstr "Oostenrijk"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Belgium"
+msgstr "België"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Bolivia"
+msgstr "Bolivia"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Brazil"
+msgstr "Brazilië"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Canada"
+msgstr "Canada"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Chile"
+msgstr "Chili"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "China"
+msgstr "China"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Clubs: Africa and Asia"
+msgstr "Clubs: Afrika en Azië"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Clubs: Americas"
+msgstr "Clubs: Amerika"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Clubs: Europe"
+msgstr "Clubs: Europa"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Clubs: World"
+msgstr "Clubs: wereld"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Colombia"
+msgstr "Colombia"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Costa Rica"
+msgstr "Costa Rica"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Countries: Africa"
+msgstr "Landen: Afrika"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Countries: Americas"
+msgstr "Landen: Amerika"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Countries: Asia"
+msgstr "Landen: Azië"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Countries: Europe"
+msgstr "Landen: Europa"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Countries: World"
+msgstr "Landen: wereld"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Denmark"
+msgstr "Denemarken"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Ecuador"
+msgstr "Ecuador"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "El Salvador"
+msgstr "El Salvador"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "England"
+msgstr "Engeland"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "France"
+msgstr "Frankrijk"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Germany"
+msgstr "Duitsland"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Greece"
+msgstr "Griekenland"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Guatemala"
+msgstr "Guatemala"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Honduras"
+msgstr "Honduras"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "India"
+msgstr "India"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Italy"
+msgstr "Italië"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Japan"
+msgstr "Japan"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Mexico"
+msgstr "Mexico"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Netherlands"
+msgstr "Nederland"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Norway"
+msgstr "Noorwegen"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Paraguay"
+msgstr "Paraguay"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Peru"
+msgstr "Peru"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Portugal"
+msgstr "Portugal"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Russia"
+msgstr "Rusland"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Saudi Arabia"
+msgstr "Saoedi-Arabië"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Scotland"
+msgstr "Schotland"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "South Africa"
+msgstr "Zuid-Afrika"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Spain"
+msgstr "Spanje"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Sweden"
+msgstr "Zweden"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Turkey"
+msgstr "Turkije"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "United States"
+msgstr "Verenigde Staten"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Uruguay"
+msgstr "Uruguay"
+
+#: neon-standings/contents/ui/leagues.js
+msgid "Venezuela"
+msgstr "Venezuela"
+
+#: neon-standings/contents/ui/main.qml
+msgid "Refresh Standings"
+msgstr "Stand vernieuwen"
+
+#: neon-stocks/contents/config/config.qml
+msgid "Stocks"
+msgstr "Aandelen"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "1 day"
+msgstr "1 dag"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "1 month"
+msgstr "1 maand"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "1 year"
+msgstr "1 jaar"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "3 months"
+msgstr "3 maanden"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "5 days"
+msgstr "5 dagen"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "5 years"
+msgstr "5 jaar"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "6 months"
+msgstr "6 maanden"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Break-even price"
+msgstr "Break-evenprijs"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Change, by rising or falling"
+msgstr "Verandering, naar stijging of daling"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Color:"
+msgstr "Kleur:"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Currency"
+msgstr "Valuta"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Exchange, below the name"
+msgstr "Beurs, onder de naam"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Falling / below:"
+msgstr "Dalend / eronder:"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Find a stock, index, fund or coin to add, e.g. Apple or AAPL"
+msgstr "Zoek een aandeel, index, fonds of munt om toe te voegen, bijv. Apple of AAPL"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Name to show (optional)"
+msgstr "Naam om te tonen (optioneel)"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "No stocks yet."
+msgstr "Nog geen aandelen."
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Nothing found"
+msgstr "Niets gevonden"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Price, by above or below break-even"
+msgstr "Prijs, naar boven of onder break-even"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Prices come from Yahoo Finance and can be 15 minutes or more behind, depending on the exchange. While all markets are closed, updates are at most every 15 minutes. Enter break-even prices in the currency shown in the widget; GBp is pence."
+msgstr "De prijzen komen van Yahoo Finance en kunnen, afhankelijk van de beurs, 15 minuten of meer achterlopen. Als alle markten gesloten zijn, wordt hooguit elke 15 minuten bijgewerkt. Vul break-evenprijzen in de valuta in die de widget toont; GBp is pence."
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Rising / above:"
+msgstr "Stijgend / erboven:"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Since the previous close"
+msgstr "Sinds de vorige slotkoers"
+
+#: neon-stocks/contents/ui/configStocks.qml
+msgid "Year to date"
+msgstr "Dit jaar tot nu toe"
+
+#: neon-stocks/contents/ui/main.qml
+msgctxt "the stock market"
+msgid "CLOSED"
+msgstr "GESLOTEN"
+
+#: neon-stocks/contents/ui/main.qml
+msgctxt "the stock market"
+msgid "OPEN"
+msgstr "OPEN"
+
+#: neon-uptime/contents/config/config.qml
+msgid "Services"
+msgstr "Diensten"
+
+#: neon-uptime/contents/ui/UptimePanel.qml
+#: neon-uptime/contents/ui/UptimeView.qml neon-uptime/contents/ui/main.qml
+msgctxt "a service"
+msgid "DOWN"
+msgstr "DOWN"
+
+#: neon-uptime/contents/ui/UptimeView.qml neon-uptime/contents/ui/main.qml
+msgid "CHECKING…"
+msgstr "CONTROLEREN…"
+
+#: neon-uptime/contents/ui/UptimeView.qml
+msgid "Down since: %1"
+msgstr "Onbereikbaar sinds: %1"
+
+#: neon-uptime/contents/ui/UptimeView.qml
+msgid "Last checked: %1"
+msgstr "Laatst gecontroleerd: %1"
+
+#: neon-uptime/contents/ui/UptimeView.qml
+msgid "NO DATA"
+msgstr "GEEN GEGEVENS"
+
+#: neon-uptime/contents/ui/UptimeView.qml neon-uptime/contents/ui/main.qml
+msgctxt "a service"
+msgid "UP"
+msgstr "UP"
+
+#: neon-uptime/contents/ui/UptimeView.qml
+msgid "Up since: %1"
+msgstr "Bereikbaar sinds: %1"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "24 hours"
+msgstr "24 uur"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "3 hours"
+msgstr "3 uur"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "30 days"
+msgstr "30 dagen"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "7 days"
+msgstr "7 dagen"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "A service counts as down after two failed tries in a row. Checks only run while this computer is on, and don't count while it has no network. Addresses are stored unencrypted, so don't use ones with a password or key in them."
+msgstr "Een dienst geldt als onbereikbaar na twee mislukte pogingen achter elkaar. Er wordt alleen gecontroleerd als deze computer aanstaat, en controles tellen niet mee als er geen netwerk is. Adressen worden onversleuteld opgeslagen, dus gebruik geen adressen met een wachtwoord of sleutel erin."
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Accept self-signed and expired certificates"
+msgstr "Zelfondertekende en verlopen certificaten accepteren"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Add Service"
+msgstr "Dienst toevoegen"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Check every (seconds):"
+msgstr "Controleren elke (seconden):"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Color for up:"
+msgstr "Kleur voor bereikbaar:"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "HTTPS:"
+msgstr "HTTPS:"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "History shown:"
+msgstr "Getoonde periode:"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Invalid"
+msgstr "Ongeldig"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Name (optional)"
+msgstr "Naam (optioneel)"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Services that are down first"
+msgstr "Onbereikbare diensten eerst"
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "The address decides how a service is checked: a web address such as https://example.org by loading it, example.org:22 by connecting to that port, and just a name or IP address by ping."
+msgstr "Het adres bepaalt hoe een dienst wordt gecontroleerd: een webadres zoals https://example.org door het te laden, example.org:22 door met die poort te verbinden, en alleen een naam of IP-adres met een ping."
+
+#: neon-uptime/contents/ui/configServices.qml
+msgid "Wait for an answer (seconds):"
+msgstr "Wachten op antwoord (seconden):"
+
+#: neon-uptime/contents/ui/main.qml
+msgctxt "time since a check, such as 5M"
+msgid "%1 AGO"
+msgstr "%1 GELEDEN"
+
+#: neon-uptime/contents/ui/main.qml
+msgctxt "number of services"
+msgid "%1 DOWN"
+msgstr "%1 DOWN"
+
+#: neon-uptime/contents/ui/main.qml
+msgctxt "number of services"
+msgid "%1/%2 UP"
+msgstr "%1/%2 UP"
+
+#: neon-uptime/contents/ui/main.qml
+msgid "Check Now"
+msgstr "Nu controleren"
+
+#: neon-uptime/contents/ui/main.qml
+msgid "HISTORY NOT SAVED"
+msgstr "GESCHIEDENIS NIET OPGESLAGEN"
+
+#: neon-visualizer/contents/config/config.qml
+msgid "Visualizer"
+msgstr "Visualisatie"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "%1 (not connected)"
+msgstr "%1 (niet aangesloten)"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Bands:"
+msgstr "Banden:"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Bars"
+msgstr "Balken"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Bottom"
+msgstr "Onderkant"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Channels:"
+msgstr "Kanalen:"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Colors:"
+msgstr "Kleuren:"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Frames per second:"
+msgstr "Beelden per seconde:"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Frequencies (Hz):"
+msgstr "Frequenties (Hz):"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Frequency scale, if there's room"
+msgstr "Frequentieschaal, als er ruimte is"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Input: %1"
+msgstr "Invoer: %1"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Left (for tall widgets)"
+msgstr "Links (voor hoge widgets)"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Left and right separately, bass in the middle"
+msgstr "Links en rechts apart, bas in het midden"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Length in a panel (pixels):"
+msgstr "Lengte in een paneel (pixels):"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Listen to:"
+msgstr "Luisteren naar:"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Mirrored bars"
+msgstr "Gespiegelde balken"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Mirrored wave"
+msgstr "Gespiegelde golf"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Neon color only"
+msgstr "Alleen neonkleur"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Neon to accent by frequency"
+msgstr "Van neon naar accent op frequentie"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Neon to accent by loudness"
+msgstr "Van neon naar accent op volume"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Output: %1"
+msgstr "Uitvoer: %1"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Peak markers"
+msgstr "Piekmarkeringen"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Right (for tall widgets)"
+msgstr "Rechts (voor hoge widgets)"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Ring (plain bars in a panel)"
+msgstr "Ring (gewone balken in een paneel)"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Segmented, solid, thin line or gradient: see Appearance"
+msgstr "Gesegmenteerd, effen, dunne lijn of verloop: zie Uiterlijk"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Shape:"
+msgstr "Vorm:"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Smoothness:"
+msgstr "Vloeiendheid:"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Starts from:"
+msgstr "Begint aan:"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Top"
+msgstr "Bovenkant"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Wave"
+msgstr "Golf"
+
+#: neon-visualizer/contents/ui/configVisualizer.qml
+msgid "Whatever is playing (default output)"
+msgstr "Wat er wordt afgespeeld (standaarduitvoer)"
+
+#: neon-visualizer/contents/ui/main.qml
+msgctxt "no sound"
+msgid "IDLE"
+msgstr "STIL"
+
+#: po/codes.js
+msgid "APP_PASSWORD_NEEDED"
+msgstr "APP_WACHTWOORD_NODIG"
+
+#: po/codes.js
+msgid "BAD_ADDRESS"
+msgstr "ONGELDIG_ADRES"
+
+#: po/codes.js
+msgid "BAD_CERTIFICATE"
+msgstr "ONGELDIG_CERTIFICAAT"
+
+#: po/codes.js
+msgid "BAD_REPLY"
+msgstr "ONGELDIG_ANTWOORD"
+
+#: po/codes.js
+msgid "CAVA_MISSING"
+msgstr "CAVA_ONTBREEKT"
+
+#: po/codes.js
+msgid "CAVA_STOPPED"
+msgstr "CAVA_GESTOPT"
+
+#: po/codes.js
+msgid "CHECK_FAILED"
+msgstr "CONTROLE_MISLUKT"
+
+#: po/codes.js
+msgid "DEVICE_NOT_FOUND"
+msgstr "APPARAAT_NIET_GEVONDEN"
+
+#: po/codes.js
+msgid "EMPTY_FEED"
+msgstr "LEGE_FEED"
+
+#: po/codes.js
+msgid "FETCH_FAILED"
+msgstr "OPHALEN_MISLUKT"
+
+#: po/codes.js
+msgid "HOST_NOT_FOUND"
+msgstr "HOST_NIET_GEVONDEN"
+
+#: po/codes.js
+msgid "KWALLET_LOCKED"
+msgstr "KWALLET_VERGRENDELD"
+
+#: po/codes.js
+msgid "NOT_A_FEED"
+msgstr "GEEN_FEED"
+
+#: po/codes.js
+msgid "NOT_CONFIGURED"
+msgstr "NIET_INGESTELD"
+
+#: po/codes.js
+msgid "NOT_PIHOLE_V6"
+msgstr "GEEN_PIHOLE_V6"
+
+#: po/codes.js
+msgid "NO_ADDRESS"
+msgstr "GEEN_ADRES"
+
+#: po/codes.js
+msgid "NO_FEEDS"
+msgstr "GEEN_FEEDS"
+
+#: po/codes.js
+msgid "NO_FEED_WORKS"
+msgstr "GEEN_FEED_WERKT"
+
+#: po/codes.js
+msgid "NO_NETWORK"
+msgstr "GEEN_NETWERK"
+
+#: po/codes.js
+msgid "NO_REPLY"
+msgstr "GEEN_ANTWOORD"
+
+#: po/codes.js
+msgid "NO_STOPS"
+msgstr "GEEN_HALTES"
+
+#: po/codes.js
+msgid "NO_TABLE"
+msgstr "GEEN_STAND"
+
+#: po/codes.js
+msgid "PASSWORD_NEEDED"
+msgstr "WACHTWOORD_NODIG"
+
+#: po/codes.js
+msgid "PING_MISSING"
+msgstr "PING_ONTBREEKT"
+
+#: po/codes.js
+msgid "PING_NOT_ALLOWED"
+msgstr "PING_NIET_TOEGESTAAN"
+
+#: po/codes.js
+msgid "PYTHON_3_MISSING"
+msgstr "PYTHON_3_ONTBREEKT"
+
+#: po/codes.js
+msgid "QT_WEBSOCKETS_MISSING"
+msgstr "QT_WEBSOCKETS_ONTBREEKT"
+
+#: po/codes.js
+msgid "RATE_LIMITED"
+msgstr "TE_VEEL_VERZOEKEN"
+
+#: po/codes.js
+msgid "REFUSED"
+msgstr "GEWEIGERD"
+
+#: po/codes.js
+msgid "TIMEOUT"
+msgstr "GEEN_ANTWOORD_OP_TIJD"
+
+#: po/codes.js
+msgid "TLS_ERROR"
+msgstr "TLS_FOUT"
+
+#: po/codes.js
+msgid "TOO_BIG"
+msgstr "TE_GROOT"
+
+#: po/codes.js
+msgid "TOO_MANY_SESSIONS"
+msgstr "TE_VEEL_SESSIES"
+
+#: po/codes.js
+msgid "UNKNOWN"
+msgstr "ONBEKEND"
+
+#: po/codes.js
+msgid "UNKNOWN_LEAGUE"
+msgstr "ONBEKENDE_COMPETITIE"
+
+#: po/codes.js
+msgid "UNKNOWN_STOP"
+msgstr "ONBEKENDE_HALTE"
+
+#: po/codes.js
+msgid "UNREACHABLE"
+msgstr "ONBEREIKBAAR"
+
+#: po/codes.js
+msgid "WRONG_PASSWORD"
+msgstr "ONJUIST_WACHTWOORD"
+
+#: shared/ui/LevelPair.qml
+msgid "Critical"
+msgstr "Kritiek"
+
+#: shared/ui/LevelPair.qml
+msgid "Warning"
+msgstr "Waarschuwing"
+
+#: shared/ui/NeonConfigPage.qml shared/ui/configOrder.qml
+msgid "Reset to Defaults"
+msgstr "Standaardwaarden herstellen"
+
+#: shared/ui/NeonCore.qml
+msgctxt "a problem; the number is a web server's status code"
+msgid "ERROR_%1"
+msgstr "FOUT_%1"
+
+#: shared/ui/NeonMetricView.qml
+msgid "CONFIGURE WIDGET"
+msgstr "STEL DE WIDGET IN"
+
+#: shared/ui/NeonMetricView.qml
+msgid "NOTHING SELECTED"
+msgstr "NIETS GEKOZEN"
+
+#: shared/ui/SensorSource.qml
+msgid "NO SENSOR"
+msgstr "GEEN SENSOR"
+
+#: shared/ui/SensorSource.qml
+msgid "SCANNING…"
+msgstr "ZOEKEN…"
+
+#: shared/ui/TimelineGraph.qml
+msgctxt "time on a graph, max 5 letters"
+msgid "NOW"
+msgstr "NU"
+
+#: shared/ui/configAppearance.qml
+#, javascript-format
+msgid "%1%"
+msgstr "%1%"
+
+#: shared/ui/configAppearance.qml
+msgid "Accent color:"
+msgstr "Accentkleur:"
+
+#: shared/ui/configAppearance.qml
+msgid "Backdrop opacity (%):"
+msgstr "Dekking van achtergrond (%):"
+
+#: shared/ui/configAppearance.qml
+msgid "Bars:"
+msgstr "Balken:"
+
+#: shared/ui/configAppearance.qml
+msgid "Border:"
+msgstr "Rand:"
+
+#: shared/ui/configAppearance.qml
+msgid "Chrome (white / cyan)"
+msgstr "Chrome (wit / cyaan)"
+
+#: shared/ui/configAppearance.qml
+msgid "Color preset:"
+msgstr "Kleurenset:"
+
+#: shared/ui/configAppearance.qml
+msgid "Critical color:"
+msgstr "Kleur voor kritiek:"
+
+#: shared/ui/configAppearance.qml
+msgid "Custom"
+msgstr "Aangepast"
+
+#: shared/ui/configAppearance.qml
+msgid "Default monospace"
+msgstr "Standaard monospace"
+
+#: shared/ui/configAppearance.qml
+msgid "Digit cells"
+msgstr "Cijfervakjes"
+
+#: shared/ui/configAppearance.qml
+msgid "Effects:"
+msgstr "Effecten:"
+
+#: shared/ui/configAppearance.qml
+msgid "Ember (amber / orange)"
+msgstr "Ember (amber / oranje)"
+
+#: shared/ui/configAppearance.qml
+msgid "Font:"
+msgstr "Lettertype:"
+
+#: shared/ui/configAppearance.qml
+msgid "Glow strength:"
+msgstr "Sterkte van gloed:"
+
+#: shared/ui/configAppearance.qml
+msgid "Gradient"
+msgstr "Verloop"
+
+#: shared/ui/configAppearance.qml
+msgid "Header:"
+msgstr "Kop:"
+
+#: shared/ui/configAppearance.qml
+msgid "Holo (blend into wallpaper)"
+msgstr "Holo (gaat op in de achtergrond)"
+
+#: shared/ui/configAppearance.qml
+msgid "Leader dots"
+msgstr "Stippellijn"
+
+#: shared/ui/configAppearance.qml
+msgid "Moving scan band"
+msgstr "Bewegende scanband"
+
+#: shared/ui/configAppearance.qml
+msgid "Neon Night (cyan / magenta)"
+msgstr "Neon Night (cyaan / magenta)"
+
+#: shared/ui/configAppearance.qml
+msgid "Neon color:"
+msgstr "Neonkleur:"
+
+#: shared/ui/configAppearance.qml
+msgid "Neon glow"
+msgstr "Neongloed"
+
+#: shared/ui/configAppearance.qml
+msgid "Panel (solid HUD box)"
+msgstr "Panel (dicht HUD-vak)"
+
+#: shared/ui/configAppearance.qml
+msgid "Panel opacity (%):"
+msgstr "Dekking van paneel (%):"
+
+#: shared/ui/configAppearance.qml
+msgid "Plain numbers:"
+msgstr "Losse getallen:"
+
+#: shared/ui/configAppearance.qml
+msgid "Plate"
+msgstr "Plaatje"
+
+#: shared/ui/configAppearance.qml
+msgid "Redline (red / cyan)"
+msgstr "Redline (rood / cyaan)"
+
+#: shared/ui/configAppearance.qml
+msgid "Same as accent"
+msgstr "Zelfde als accent"
+
+#: shared/ui/configAppearance.qml
+msgid "Scanlines"
+msgstr "Scanlijnen"
+
+#: shared/ui/configAppearance.qml
+msgid "Segmented"
+msgstr "Gesegmenteerd"
+
+#: shared/ui/configAppearance.qml
+msgid "Show frame and accent tabs"
+msgstr "Kader en accenttabs tonen"
+
+#: shared/ui/configAppearance.qml
+msgid "Show header"
+msgstr "Kop tonen"
+
+#: shared/ui/configAppearance.qml
+msgid "Solid"
+msgstr "Effen"
+
+#: shared/ui/configAppearance.qml
+msgid "Style:"
+msgstr "Stijl:"
+
+#: shared/ui/configAppearance.qml
+msgid "Synthwave (pink / blue)"
+msgstr "Synthwave (roze / blauw)"
+
+#: shared/ui/configAppearance.qml
+msgid "Thin line"
+msgstr "Dunne lijn"
+
+#: shared/ui/configAppearance.qml
+msgid "Toxic (green / yellow)"
+msgstr "Toxic (groen / geel)"
+
+#: shared/ui/configAppearance.qml
+msgid "Warning color:"
+msgstr "Waarschuwingskleur:"
+
+#: shared/ui/configOrder.qml
+msgid "Drag items to change their order on the widget and in the panel. Items turned off on the Metrics page keep their place."
+msgstr "Sleep items om hun volgorde op de widget en in het paneel te wijzigen. Items die op de pagina Waarden uit staan, houden hun plaats."
+
+#: ⁨standard input⁩
+msgctxt "description of Neon RSS"
+msgid "Neon HUD-style RSS and Atom headline ticker"
+msgstr "Lichtkrant in neon-HUD-stijl met koppen uit RSS- en Atom-feeds"
+
+#: ⁨standard input⁩
+msgctxt "description of Neon Visualizer"
+msgid "Neon HUD-style audio spectrum visualizer"
+msgstr "Audiovisualisatie in neon-HUD-stijl"
+
+#: ⁨standard input⁩
+msgctxt "description of Neon Departures"
+msgid "Neon HUD-style departure board for trains, trams, buses, metros and ferries"
+msgstr "Vertrekbord in neon-HUD-stijl voor treinen, trams, bussen, metro's en veerboten"
+
+#: ⁨standard input⁩
+msgctxt "description of Neon Forex"
+msgid "Neon HUD-style exchange rates with daily change and history graphs"
+msgstr "Wisselkoersen in neon-HUD-stijl met dagelijkse verandering en grafieken"
+
+#: ⁨standard input⁩
+msgctxt "description of Neon Standings"
+msgid "Neon HUD-style football league table, with an optional team to follow"
+msgstr "Voetbalstand in neon-HUD-stijl, met desgewenst een team om te volgen"
+
+#: ⁨standard input⁩
+msgctxt "description of Neon Pi-hole"
+msgid "Neon HUD-style live Pi-hole statistics: blocking status, queries, cache, clients and blocklist"
+msgstr "Live Pi-hole-statistieken in neon-HUD-stijl: blokkeerstatus, verzoeken, cache, apparaten en blokkeerlijst"
+
+#: ⁨standard input⁩
+msgctxt "description of Neon Stocks"
+msgid "Neon HUD-style stock prices with change and history graphs"
+msgstr "Aandelenkoersen in neon-HUD-stijl met verandering en grafieken"
+
+#: ⁨standard input⁩
+msgctxt "description of Neon Uptime"
+msgid "Neon HUD-style uptime monitor for servers and services, with response times and history"
+msgstr "Bewaking van servers en diensten in neon-HUD-stijl, met reactietijden en geschiedenis"

@@ -3,6 +3,10 @@
         "Id": "io.github.pgaetani.neonstocks",
         "Name": "Neon Stocks",
         "Description": "Neon HUD-style stock prices with change and history graphs",
+        "Description[de]": "Aktienkurse im Neon-HUD-Stil mit Änderung und Verlaufsdiagrammen",
+        "Description[es]": "Cotizaciones bursátiles de estilo HUD de neón con variación y gráficas del historial",
+        "Description[it]": "Quotazioni azionarie in stile HUD al neon con variazione e grafici storici",
+        "Description[nl]": "Aandelenkoersen in neon-HUD-stijl met verandering en grafieken",
         "Icon": "office-chart-line",
         "Authors": [
             {

@@ -3,6 +3,10 @@
         "Id": "io.github.pgaetani.neonforex",
         "Name": "Neon Forex",
         "Description": "Neon HUD-style exchange rates with daily change and history graphs",
+        "Description[de]": "Wechselkurse im Neon-HUD-Stil mit täglicher Änderung und Verlaufsdiagrammen",
+        "Description[es]": "Tipos de cambio de estilo HUD de neón con variación diaria y gráficas del historial",
+        "Description[it]": "Tassi di cambio in stile HUD al neon con variazione giornaliera e grafici storici",
+        "Description[nl]": "Wisselkoersen in neon-HUD-stijl met dagelijkse verandering en grafieken",
         "Icon": "view-currency-list",
         "Authors": [
             {

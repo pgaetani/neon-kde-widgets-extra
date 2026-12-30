@@ -10,8 +10,12 @@
 //   kind   "bar" (default), "number" or "switch" (no bar), "chart" (two series over time)
 //   chars  widest value text, so the tiny view doesn't shift as values change
 //   panel  also show it when the widget is in a panel
+
+// Marks a text for translation; it's translated where it's shown
+function N_(text) { return text; }
+
 var list = [
     // EXAMPLE metrics: replace with your own
-    { key: "cpu",   name: "CPU usage", label: "CPU.USAGE", short: "CPU",  chars: 4, panel: true },
-    { key: "procs", name: "Processes", label: "SYS.PROCS", short: "PROC", chars: 5, panel: true }
+    { key: "cpu",   name: N_("CPU usage"), label: "CPU.USAGE", short: "CPU",  chars: 4, panel: true },
+    { key: "procs", name: N_("Processes"), label: "SYS.PROCS", short: "PROC", chars: 5, panel: true }
 ];

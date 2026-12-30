@@ -46,7 +46,7 @@ MouseArea {
 
         Stat {
             label: "UP"
-            valueText: compact.offline ? "NO SIGNAL" : !compact.monitor.checkedAny ? "…"
+            valueText: compact.offline ? i18n("NO SIGNAL") : !compact.monitor.checkedAny ? "…"
                        : compact.monitor.noNetwork ? "?" : compact.monitor.upCount + "/" + compact.monitor.list.length
             warn: compact.offline
             crit: !compact.offline && compact.firstDown !== null
@@ -54,7 +54,7 @@ MouseArea {
         }
         Stat {
             visible: !compact.vertical && !compact.offline && compact.firstDown !== null
-            label: "DOWN"
+            label: i18nc("a service", "DOWN")
             valueText: (compact.firstDown?.name ?? "").slice(0, 16)
                        + (compact.monitor.down.length > 1 ? " +" + (compact.monitor.down.length - 1) : "")
             crit: true

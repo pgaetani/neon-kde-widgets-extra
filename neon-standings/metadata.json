@@ -3,6 +3,10 @@
         "Id": "io.github.pgaetani.neonstandings",
         "Name": "Neon Standings",
         "Description": "Neon HUD-style football league table, with an optional team to follow",
+        "Description[de]": "Fußballtabelle im Neon-HUD-Stil, auf Wunsch mit einem verfolgten Team",
+        "Description[es]": "Clasificación de fútbol de estilo HUD de neón, con un equipo que seguir opcional",
+        "Description[it]": "Classifica di calcio in stile HUD al neon, con una squadra da seguire facoltativa",
+        "Description[nl]": "Voetbalstand in neon-HUD-stijl, met desgewenst een team om te volgen",
         "Icon": "games-highscores",
         "Authors": [
             {

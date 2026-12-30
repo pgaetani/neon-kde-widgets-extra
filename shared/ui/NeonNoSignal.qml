@@ -24,8 +24,12 @@ Item {
         spacing: message.u * 0.2
 
         Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: "NO SIGNAL"
+            width: message.width * 0.94
+            horizontalAlignment: Text.AlignHCenter
+            fontSizeMode: Text.HorizontalFit        // translations can be longer
+            minimumPixelSize: 5
+            textFormat: Text.PlainText
+            text: i18n("NO SIGNAL")
             font.family: message.host.fontFamily
             font.bold: true
             font.letterSpacing: message.u * 0.15
@@ -34,7 +38,11 @@ Item {
             opacity: message.host.blink ? 1 : 0.7
         }
         Text {
-            anchors.horizontalCenter: parent.horizontalCenter
+            width: message.width * 0.94
+            horizontalAlignment: Text.AlignHCenter
+            fontSizeMode: Text.HorizontalFit        // translations can be longer
+            minimumPixelSize: 5
+            textFormat: Text.PlainText
             text: "// " + message.reason
             font.family: message.host.fontFamily
             font.pixelSize: message.u * 0.75

@@ -20,7 +20,7 @@ Item {
     // ---------- set by the widget ----------
     required property var widget                // the PlasmoidItem
     property string title: "SYS.EXTRA"          // header text
-    property string statusText: "LIVE // " + (updateInterval / 1000).toFixed(updateInterval % 1000 ? 2 : 1) + "s"
+    property string statusText: i18n("LIVE") + " // " + (updateInterval / 1000).toFixed(updateInterval % 1000 ? 2 : 1) + "s"
     // Why there's no data at all, e.g. "OFFLINE". Replaces the metrics with a
     // "NO SIGNAL" screen; "" = show the metrics.
     property string offlineText: ""
@@ -98,7 +98,7 @@ Item {
     property var histories: ({})                 // key -> last samples, one per tick
 
     // One-line summary for the tooltip
-    readonly property string summary: offlineText ? "NO SIGNAL // " + offlineText
+    readonly property string summary: offlineText ? noSignal
                                       : metricKeys.filter(k => !isChart(k)).map(k => metricData[k]).filter(m => m)
                                                 .map(m => m.short + " " + m.value).join("  ·  ")
 
@@ -108,6 +108,8 @@ Item {
                                           digits: "", options: [], chart: null })
     readonly property var noSamples: []
 
+    // For the tooltip
+    readonly property string noSignal: i18n("NO SIGNAL") + " // " + offlineText
     // For screen readers
     readonly property string spokenText: [widget.toolTipMainText, widget.toolTipSubText].filter(t => t).join("\n")
 
@@ -169,6 +171,13 @@ Item {
     }
 
     // ---------- helpers ----------
+    // Text on screen for the short codes that the scripts and sources use for a problem,
+    // such as WRONG_PASSWORD. They're listed for translation in po/codes.js.
+    function say(code) {
+        const number = /^ERROR_(\d+)$/.exec(code);
+        return number ? i18nc("a problem; the number is a web server's status code", "ERROR_%1", number[1])
+                      : code ? i18n(code) : "";
+    }
     function withAlpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a); }
     function pct(v) { return isNaN(v) ? "--%" : Math.round(v) + "%"; }
     function degrees(v) { return isNaN(v) ? "--°C" : Math.round(v) + "°C"; }

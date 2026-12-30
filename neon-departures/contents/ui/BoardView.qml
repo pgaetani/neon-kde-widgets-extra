@@ -70,7 +70,7 @@ Item {
 
         Cell {
             Layout.preferredWidth: full.chars(5, full.textSize)
-            text: line.title ? "TIME" : full.board.clock(line.d.planned)
+            text: line.title ? i18nc("@title:column of a departure, max 5 letters", "TIME") : full.board.clock(line.d.planned)
             font.pixelSize: line.size
             font.strikeout: line.off
             color: line.ink
@@ -91,7 +91,7 @@ Item {
         }
         Cell {
             Layout.preferredWidth: full.chars(5, full.textSize)
-            text: line.title ? "LINE" : line.d.line
+            text: line.title ? i18nc("@title:column train or bus line, max 5 letters", "LINE") : line.d.line
             font.pixelSize: line.size
             font.bold: !line.title
             color: line.title || line.off ? line.ink : full.host.accent
@@ -100,7 +100,7 @@ Item {
             Layout.fillWidth: true
             Layout.preferredWidth: 1             // the rest, whatever the text
             Layout.horizontalStretchFactor: 3
-            text: line.title ? "TO" : line.d.to
+            text: line.title ? i18nc("@title:column destination", "TO") : line.d.to
             font.pixelSize: line.size
             font.strikeout: line.off
             color: line.ink
@@ -110,14 +110,14 @@ Item {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.horizontalStretchFactor: 2
-            text: line.title ? "FROM" : line.d.place
+            text: line.title ? i18nc("@title:column station or stop", "FROM") : line.d.place
             font.pixelSize: full.smallSize
             color: full.host.withAlpha(full.host.primary, line.title ? 0.5 : 0.7)
         }
         Cell {
             visible: full.trackShown
             Layout.preferredWidth: full.chars(4, full.textSize)
-            text: line.title ? "PLAT" : line.d.track
+            text: line.title ? i18nc("@title:column platform, max 5 letters", "PLAT") : line.d.track
             font.pixelSize: line.size
             horizontalAlignment: Text.AlignRight
             color: !line.title && line.d.trackChanged && !line.off ? full.host.warning : line.ink
@@ -125,7 +125,9 @@ Item {
         Cell {
             visible: full.countdownShown
             Layout.preferredWidth: full.chars(5, full.textSize)
-            text: line.title ? "IN" : line.off ? "CANC" : Board.countdown(line.d.minutes)
+            text: line.title ? i18nc("@title:column minutes until departure, max 5 letters", "IN")
+                  : line.off ? i18nc("cancelled departure, max 5 letters", "CANC")
+                  : Board.countdown(line.d.minutes) || i18nc("a departure, max 5 letters", "NOW")
             font.pixelSize: line.size
             font.bold: !line.title
             horizontalAlignment: Text.AlignRight
@@ -165,7 +167,7 @@ Item {
                 visible: !full.offline && !full.listShown
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                text: full.board.waiting ? "CONNECTING…" : "NO DEPARTURES"
+                text: full.board.waiting ? i18n("CONNECTING…") : i18n("NO DEPARTURES")
                 font.family: full.host.fontFamily
                 font.pixelSize: full.u * 1.35
                 color: full.host.accent

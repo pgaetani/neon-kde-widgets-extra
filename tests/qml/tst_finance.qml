@@ -6,7 +6,7 @@ import QtTest
 import "../../neon-forex/contents/ui/pairs.js" as Pairs
 import "../../neon-stocks/contents/ui/stocks.js" as Stocks
 
-Item {
+Root {
     TestCase {
         name: "Pairs"
         function test_parse_data() {

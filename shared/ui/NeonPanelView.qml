@@ -38,7 +38,7 @@ MouseArea {
         CompactStat {
             visible: compact.host.offlineText !== ""
             // Without the "NET." in a vertical panel, where every letter makes the text smaller
-            label: compact.vertical ? compact.host.title.replace(/^\w+\./, "") : compact.host.title; valueText: "NO SIGNAL"
+            label: compact.vertical ? compact.host.title.replace(/^\w+\./, "") : compact.host.title; valueText: i18n("NO SIGNAL")
             warn: true
             accent: compact.host.accent; warning: compact.host.warning
             fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize; room: compact.room

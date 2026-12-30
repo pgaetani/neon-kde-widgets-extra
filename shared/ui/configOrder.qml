@@ -96,7 +96,7 @@ KCM.SimpleKCM {
                         }
                         QQC2.Label {
                             Layout.fillWidth: true
-                            text: Metrics.list.find(m => m.key === delegateRoot.key).name
+                            text: i18n(Metrics.list.find(m => m.key === delegateRoot.key).name)
                         }
                     }
                 }

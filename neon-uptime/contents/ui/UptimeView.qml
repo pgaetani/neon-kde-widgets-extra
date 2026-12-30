@@ -67,8 +67,8 @@ Item {
     function timeText(time) {
         const date = new Date(time * 1000);
         return monitor.period === "3h" || monitor.period === "24h" ? Qt.formatTime(date, "HH:mm")
-             : monitor.period === "7d" ? Qt.formatDateTime(date, "ddd HH:mm").toUpperCase()
-             : Qt.formatDate(date, "d MMM").toUpperCase();
+             : monitor.period === "7d" ? date.toLocaleString(Qt.locale(), "ddd HH:mm").toUpperCase()
+             : date.toLocaleString(Qt.locale(), "d MMM").toUpperCase();
     }
 
     component Label: Text {
@@ -143,7 +143,7 @@ Item {
                                 const start = Math.max(full.monitor.firstBar, end - joined * full.monitor.barSeconds);
                                 const single = full.monitor.period === "30d" && joined === 1;
                                 return full.timeText(start) + (single ? "" : "–" + full.timeText(full.monitor.period === "30d" ? end - 1 : end))
-                                    + "  " + (pointed[0] === 0 ? "NO DATA" : Uptime.percent(pointed[1] / pointed[0] * 100)
+                                    + "  " + (pointed[0] === 0 ? i18n("NO DATA") : Uptime.percent(pointed[1] / pointed[0] * 100)
                                               + (pointed[2] === null ? "" : "  " + Uptime.responseTime(pointed[2])));
                             }
 
@@ -196,7 +196,7 @@ Item {
                                     }
                                     Label {
                                         visible: full.timeShown || row.s.up === false
-                                        text: row.s.up === undefined ? "…" : row.s.up === null ? "?" : row.s.up ? Uptime.responseTime(row.s.ms) : "DOWN"
+                                        text: row.s.up === undefined ? "…" : row.s.up === null ? "?" : row.s.up ? Uptime.responseTime(row.s.ms) : i18nc("a service", "DOWN")
                                         font.bold: row.s.up === false
                                         color: row.s.up === false ? full.host.critical : full.host.withAlpha(full.host.primary, 0.7)
                                     }
@@ -248,11 +248,12 @@ Item {
                                             if (row.pointedText)
                                                 return row.pointedText;
                                             if (row.s.up === undefined)
-                                                return "CHECKING…";
+                                                return i18n("CHECKING…");
                                             if (row.s.up === null)
-                                                return row.s.error;
+                                                return full.host.say(row.s.error);
                                             const time = row.s.since ? " " + Uptime.duration(full.monitor.now - row.s.since) : "";
-                                            return row.s.up ? "UP" + time : "DOWN" + time + " // " + row.s.error;
+                                            return row.s.up ? i18nc("a service", "UP") + time
+                                                            : i18nc("a service", "DOWN") + time + " // " + full.host.say(row.s.error);
                                         }
                                         color: row.s.up === false && !row.pointed ? full.host.critical
                                                                                   : full.host.withAlpha(full.host.primary, 0.7)

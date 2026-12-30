@@ -18,7 +18,7 @@ PlasmoidItem {
     compactRepresentation: BoardPanel { host: neon; board: departures }
     fullRepresentation: BoardView { host: neon; board: departures }
     toolTipMainText: Plasmoid.title
-    toolTipSubText: neon.offlineText ? "NO SIGNAL // " + neon.offlineText
+    toolTipSubText: neon.offlineText ? neon.noSignal
                     : departures.rows.slice(0, 5).map(departures.describe).join("\n")
     toolTipTextFormat: Text.PlainText
 
@@ -43,11 +43,11 @@ PlasmoidItem {
         readonly property bool showCountdown: root.cfg.showCountdown
         readonly property int panelCount: root.cfg.panelCount
         readonly property string failures: stops.filter(s => source.errors[Board.query(s)])
-            .map(s => "// " + s.name + " " + source.errors[Board.query(s)]).join("  ")
+            .map(s => "// " + s.name + " " + neon.say(source.errors[Board.query(s)])).join("  ")
 
         function clock(time) { return Qt.formatTime(new Date(time), "HH:mm"); }
         function describe(d) {
-            return [clock(d.planned), d.cancelled ? "CANCELLED" : Board.delayText(d), d.line, d.to]
+            return [clock(d.planned), d.cancelled ? i18nc("a departure", "CANCELLED") : Board.delayText(d), d.line, d.to]
                 .filter(t => t).join(" ");
         }
         function configure() { Plasmoid.internalAction("configure").trigger(); }
@@ -64,16 +64,16 @@ PlasmoidItem {
         widget: root
         title: departures.stops.length === 1 ? departures.stops[0].name.toUpperCase() : "TRV.DEPARTURES"
         // Failures only take over the board once there's nothing left to show
-        offlineText: departures.stops.length === 0 ? "NO_STOPS"
-                     : departures.rows.length === 0 ? Object.values(source.errors)[0] ?? "" : ""
+        offlineText: say(departures.stops.length === 0 ? "NO_STOPS"
+                         : departures.rows.length === 0 ? Object.values(source.errors)[0] ?? "" : "")
         statusText: {
             if (offlineText)
-                return "OFFLINE";
+                return i18n("OFFLINE");
             if (departures.waiting)
-                return "CONNECTING…";
+                return i18n("CONNECTING…");
             if (departures.stops.every(s => source.errors[Board.query(s)]))
-                return "STALE // " + departures.clock(source.updatedAt);
-            return departures.failures ? "PARTIAL" : "LIVE // " + departures.clock(departures.now);
+                return i18nc("old data", "STALE") + " // " + departures.clock(source.updatedAt);
+            return departures.failures ? i18nc("some stops don't work", "PARTIAL") : i18n("LIVE") + " // " + departures.clock(departures.now);
         }
     }
 

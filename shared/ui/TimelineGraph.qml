@@ -108,7 +108,7 @@ ColumnLayout {
                 ctx.fillRect(Math.min(x, w - 1), baseY - 3, 1, 3);
                 if (i % skip !== 0)
                     continue;
-                const label = i === 4 ? "NOW" : "-" + (timeline.hours - i * quarter) + "H";
+                const label = i === 4 ? i18nc("time on a graph, max 5 letters", "NOW") : "-" + (timeline.hours - i * quarter) + "H";
                 ctx.fillText(label, clampLabel(x, ctx.measureText(label).width), baseY + fontPx * 1.2);
             }
         }

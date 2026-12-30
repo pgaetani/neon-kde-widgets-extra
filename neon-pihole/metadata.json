@@ -3,6 +3,10 @@
         "Id": "io.github.pgaetani.neonpihole",
         "Name": "Neon Pi-hole",
         "Description": "Neon HUD-style live Pi-hole statistics: blocking status, queries, cache, clients and blocklist",
+        "Description[de]": "Live-Statistiken von Pi-hole im Neon-HUD-Stil: Blockierstatus, Anfragen, Cache, Geräte und Sperrliste",
+        "Description[es]": "Estadísticas de Pi-hole en tiempo real de estilo HUD de neón: estado del bloqueo, consultas, caché, dispositivos y lista de bloqueo",
+        "Description[it]": "Statistiche di Pi-hole in tempo reale in stile HUD al neon: stato del blocco, richieste, cache, dispositivi e lista di blocco",
+        "Description[nl]": "Live Pi-hole-statistieken in neon-HUD-stijl: blokkeerstatus, verzoeken, cache, apparaten en blokkeerlijst",
         "Icon": "network-server",
         "Authors": [
             {

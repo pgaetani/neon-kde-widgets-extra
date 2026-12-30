@@ -45,13 +45,13 @@ MouseArea {
 
         Stat {
             label: compact.row?.code ?? "TBL"
-            valueText: compact.offline ? "NO SIGNAL" : compact.row ? "#" + compact.row.rank : "…"
+            valueText: compact.offline ? i18n("NO SIGNAL") : compact.row ? "#" + compact.row.rank : "…"
             warn: compact.offline
             pixelSize: compact.pixelSize; room: compact.room
         }
         Stat {
             visible: compact.row !== null
-            label: "PTS"
+            label: i18nc("@title:column points, max 3 letters", "PTS")
             valueText: compact.row?.points ?? ""
         }
     }

@@ -3,6 +3,10 @@
         "Id": "io.github.pgaetani.neonrss",
         "Name": "Neon RSS",
         "Description": "Neon HUD-style RSS and Atom headline ticker",
+        "Description[de]": "Laufschrift im Neon-HUD-Stil mit Schlagzeilen aus RSS- und Atom-Feeds",
+        "Description[es]": "Teletipo de estilo HUD de neón con titulares de fuentes RSS y Atom",
+        "Description[it]": "Testo scorrevole in stile HUD al neon con i titoli di fonti RSS e Atom",
+        "Description[nl]": "Lichtkrant in neon-HUD-stijl met koppen uit RSS- en Atom-feeds",
         "Icon": "news-subscribe",
         "Authors": [
             {

@@ -5,6 +5,7 @@
 
 import json
 import re
+import shutil
 import socket
 import subprocess
 import unittest
@@ -95,6 +96,8 @@ class Metadata(unittest.TestCase):
             with self.subTest(file.name):
                 for name in ("metadata.json", "LICENSE", "CREDITS.md", "contents/ui/main.qml", "contents/config/main.xml"):
                     self.assertIn(name, names)
+                if shutil.which("msgfmt"):
+                    self.assertIn(f"contents/locale/nl/LC_MESSAGES/plasma_applet_{plugin(widget)['Id']}.mo", names)
                 self.assertEqual("contents/ui/configOrder.qml" in names, (widget / "contents/ui/metrics.js").exists())
                 self.assertEqual([n for n in names if re.search(r"__pycache__|\.pyc|~$", n)], [])
 

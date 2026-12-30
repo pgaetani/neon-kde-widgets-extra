@@ -17,8 +17,8 @@ PlasmoidItem {
     compactRepresentation: TickerPanel { host: neon; ticker: settings; source: rss }
     fullRepresentation: TickerView { host: neon; ticker: settings; source: rss }
     toolTipMainText: Plasmoid.title
-    toolTipSubText: neon.offlineText ? "NO SIGNAL // " + neon.offlineText
-                    : rss.feeds.map(f => f.name + ": " + (f.error || f.items.length)).join("\n")
+    toolTipSubText: neon.offlineText ? neon.noSignal
+                    : rss.feeds.map(f => f.name + ": " + (neon.say(f.error) || f.items.length)).join("\n")
     toolTipTextFormat: Text.PlainText
 
     Plasmoid.contextualActions: [
@@ -64,16 +64,16 @@ PlasmoidItem {
         id: neon
         widget: root
         title: "NWS.RSS"
-        offlineText: rss.wanted.length === 0 ? "NO_FEEDS" : rss.problem
+        offlineText: say(rss.wanted.length === 0 ? "NO_FEEDS" : rss.problem)
         statusText: {
             const total = rss.feeds.length;
             if (offlineText)
-                return "OFFLINE";
+                return i18n("OFFLINE");
             if (rss.count === 0)
-                return "CONNECTING…";
+                return i18n("CONNECTING…");
             if (rss.working === 0)
-                return "STALE // " + Qt.formatTime(new Date(rss.updatedAt), "HH:mm");
-            return "LIVE // " + (rss.working < total ? rss.working + "/" : "") + total + " SRC";
+                return i18nc("old data", "STALE") + " // " + Qt.formatTime(new Date(rss.updatedAt), "HH:mm");
+            return i18n("LIVE") + " // " + (rss.working < total ? rss.working + "/" : "") + total + " SRC";
         }
     }
 

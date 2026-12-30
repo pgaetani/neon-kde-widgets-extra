@@ -3,6 +3,10 @@
         "Id": "io.github.pgaetani.neonvisualizer",
         "Name": "Neon Visualizer",
         "Description": "Neon HUD-style audio spectrum visualizer",
+        "Description[de]": "Visualisierung des Audiospektrums im Neon-HUD-Stil",
+        "Description[es]": "Visualizador del espectro de audio de estilo HUD de neón",
+        "Description[it]": "Visualizzatore dello spettro audio in stile HUD al neon",
+        "Description[nl]": "Audiovisualisatie in neon-HUD-stijl",
         "Icon": "audio-volume-high",
         "Authors": [
             {

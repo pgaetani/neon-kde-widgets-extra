@@ -19,7 +19,7 @@ PlasmoidItem {
     compactRepresentation: StandingsPanel { host: neon; standings: shownTable }
     fullRepresentation: StandingsView { host: neon; standings: shownTable }
     toolTipMainText: neon.title
-    toolTipSubText: neon.offlineText ? "NO SIGNAL // " + neon.offlineText
+    toolTipSubText: neon.offlineText ? neon.noSignal
                     : Standings.visibleRows(shownTable.rows, shownTable.team, 5).map(shownTable.describe).join("\n")
     toolTipTextFormat: Text.PlainText
 
@@ -66,9 +66,9 @@ PlasmoidItem {
         widget: root
         title: "SPT.STANDINGS // " + (Leagues.nameOf(root.cfg.league) || root.cfg.league).toUpperCase()
         // A failure only takes over once there's no table left to show
-        offlineText: source.table ? "" : source.error
-        statusText: offlineText ? "OFFLINE" : !source.table ? "CONNECTING…"
-                    : source.error ? "STALE // " + Qt.formatTime(new Date(source.updatedAt), "HH:mm")
+        offlineText: source.table ? "" : say(source.error)
+        statusText: offlineText ? i18n("OFFLINE") : !source.table ? i18n("CONNECTING…")
+                    : source.error ? i18nc("old data", "STALE") + " // " + Qt.formatTime(new Date(source.updatedAt), "HH:mm")
                     : source.table.season
     }
 

@@ -380,7 +380,7 @@ Item {
                 visible: !full.offline && full.host.metricKeys.length === 0
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                text: "NOTHING SELECTED\n// CONFIGURE WIDGET"
+                text: i18n("NOTHING SELECTED") + "\n// " + i18n("CONFIGURE WIDGET")
                 font.family: full.host.fontFamily
                 font.pixelSize: full.textSize(0.9)
                 color: full.host.accent

@@ -81,7 +81,7 @@ Item {
                 visible: full.waiting
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                text: "CONNECTING…"
+                text: i18n("CONNECTING…")
                 font.family: full.host.fontFamily
                 font.pixelSize: full.u * full.tickerK
                 color: full.host.accent
@@ -178,7 +178,7 @@ Item {
             Text {
                 visible: list.visible && text !== ""
                 Layout.fillWidth: true
-                text: full.source.feeds.filter(f => f.error).map(f => "// " + f.name + " " + f.error).join("  ")
+                text: full.source.feeds.filter(f => f.error).map(f => "// " + f.name + " " + full.host.say(f.error)).join("  ")
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
                 font.family: full.host.fontFamily

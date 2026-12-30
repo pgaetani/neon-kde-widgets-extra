@@ -96,7 +96,7 @@ Item {
         }
         Cell {
             id: nameCell
-            text: line.title ? "TEAM" : full.nameOf(line.r, width)
+            text: line.title ? i18nc("@title:column", "TEAM") : full.nameOf(line.r, width)
             font.pixelSize: line.size
             font.bold: line.followed
             color: line.followed ? full.host.accent : line.ink
@@ -104,12 +104,13 @@ Item {
         Cell {
             visible: full.playedShown
             size: 2
-            text: line.title ? "P" : line.r.played
+            text: line.title ? i18nc("@title:column matches played, max 2 letters", "P") : line.r.played
             font.pixelSize: line.size
             color: line.dim
         }
         Repeater {
-            model: full.resultsShown ? [["W", "won"], ["D", "drawn"], ["L", "lost"]] : []
+            model: full.resultsShown ? [[i18nc("@title:column matches won, max 2 letters", "W"), "won"], [i18nc("@title:column matches drawn, max 2 letters", "D"), "drawn"],
+                                           [i18nc("@title:column matches lost, max 2 letters", "L"), "lost"]] : []
             Cell {
                 required property var modelData
                 size: 2
@@ -119,7 +120,8 @@ Item {
             }
         }
         Repeater {
-            model: full.goalsShown ? [["GF", "scored"], ["GA", "against"]] : []
+            model: full.goalsShown ? [[i18nc("@title:column goals scored, max 3 letters", "GF"), "scored"],
+                                         [i18nc("@title:column goals against, max 3 letters", "GA"), "against"]] : []
             Cell {
                 required property var modelData
                 size: 3
@@ -131,14 +133,14 @@ Item {
         Cell {
             visible: full.differenceShown
             size: 3
-            text: line.title ? "GD" : Standings.signed(line.r.difference)
+            text: line.title ? i18nc("@title:column goal difference, max 3 letters", "GD") : Standings.signed(line.r.difference)
             font.pixelSize: line.size
             color: line.dim
         }
         Cell {
             size: 3
             Layout.rightMargin: full.u * 0.3
-            text: line.title ? "PTS" : line.r.points
+            text: line.title ? i18nc("@title:column points, max 3 letters", "PTS") : line.r.points
             font.pixelSize: line.size
             font.bold: !line.title
             color: line.followed ? full.host.accent : line.ink
@@ -185,7 +187,7 @@ Item {
                 visible: !full.offline && !full.tableShown
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                text: "CONNECTING…"
+                text: i18n("CONNECTING…")
                 font.family: full.host.fontFamily
                 font.pixelSize: full.u * 1.35
                 color: full.host.accent

@@ -3,6 +3,10 @@
         "Id": "io.github.pgaetani.neonuptime",
         "Name": "Neon Uptime",
         "Description": "Neon HUD-style uptime monitor for servers and services, with response times and history",
+        "Description[de]": "Überwachung von Servern und Diensten im Neon-HUD-Stil, mit Antwortzeiten und Verlauf",
+        "Description[es]": "Supervisión de servidores y servicios de estilo HUD de neón, con tiempos de respuesta e historial",
+        "Description[it]": "Monitoraggio di server e servizi in stile HUD al neon, con tempi di risposta e cronologia",
+        "Description[nl]": "Bewaking van servers en diensten in neon-HUD-stijl, met reactietijden en geschiedenis",
         "Icon": "network-server",
         "Authors": [
             {

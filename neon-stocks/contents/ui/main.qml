@@ -40,7 +40,7 @@ PlasmoidItem {
         for (const { symbol, breakEven } of stocks) {
             const quote = source.quotes[symbol];
             if (!quote) {
-                readings[symbol] = { detail: source.errors[symbol] ?? "CONNECTING…" };
+                readings[symbol] = { detail: neon.say(source.errors[symbol]) || i18n("CONNECTING…") };
                 continue;
             }
             const currency = cfg.showCurrency ? quote.currency : "";
@@ -66,7 +66,7 @@ PlasmoidItem {
     // One reason for all stocks, or "" as long as there's something to show
     readonly property string problem: {
         if (stocks.length === 0)
-            return "NOT CONFIGURED";
+            return "NOT_CONFIGURED";
         const reasons = stocks.map(s => source.quotes[s.symbol] ? "" : source.errors[s.symbol] ?? "");
         return reasons.every(r => r && r !== "UNKNOWN") ? reasons[0] : "";
     }
@@ -77,13 +77,13 @@ PlasmoidItem {
         widget: root
         title: "FIN.STOCKS"
         uniformRows: true
-        offlineText: root.problem
+        offlineText: say(root.problem)
         statusText: {
             if (root.failing)
-                return "OFFLINE";
+                return i18n("OFFLINE");
             if (Object.keys(source.quotes).length === 0)
-                return root.stocks.length === 0 || Object.keys(source.errors).length > 0 ? "" : "CONNECTING…";
-            return (source.marketOpen ? "OPEN" : "CLOSED") + (root.cfg.showGraph ? " // " + root.rangeTag : "");
+                return root.stocks.length === 0 || Object.keys(source.errors).length > 0 ? "" : i18n("CONNECTING…");
+            return (source.marketOpen ? i18nc("the stock market", "OPEN") : i18nc("the stock market", "CLOSED")) + (root.cfg.showGraph ? " // " + root.rangeTag : "");
         }
         metricInfo: root.stocks.map(s => {
             const name = (s.name || s.symbol).toUpperCase();

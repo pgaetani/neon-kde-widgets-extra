@@ -17,4 +17,6 @@ name=${name#neon-}
 [ -n "$name" ] || { echo "Usage: ./preview.sh <name>" >&2; exit 1; }
 
 ./install.sh --build "$name"
+# plasmawindowed looks for translations before it knows the package has some, unlike the desktop
+export XDG_DATA_DIRS="$PWD/build/neon-$name/contents:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 exec plasmawindowed "$PWD/build/neon-$name"

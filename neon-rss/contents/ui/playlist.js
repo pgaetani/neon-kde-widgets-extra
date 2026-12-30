@@ -47,6 +47,6 @@ function age(time, now) {
     if (!(time > 0))
         return "";
     const minutes = Math.max(0, now / 1000 - time) / 60;
-    return minutes < 1 ? "NOW" : minutes < 60 ? Math.floor(minutes) + "M"
+    return minutes < 1 ? "<1M" : minutes < 60 ? Math.floor(minutes) + "M"
          : minutes < 48 * 60 ? Math.floor(minutes / 60) + "H" : Math.floor(minutes / 1440) + "D";
 }

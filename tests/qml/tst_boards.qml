@@ -7,7 +7,7 @@ import "../../neon-departures/contents/ui/board.js" as Board
 import "../../neon-standings/contents/ui/standings.js" as Standings
 import "../../neon-standings/contents/ui/leagues.js" as Leagues
 
-Item {
+Root {
     TestCase {
         name: "Board"
         readonly property double now: Date.UTC(2026, 0, 5, 12, 0)
@@ -60,7 +60,7 @@ Item {
             verify(rowsOf(stop({ walk: 5 }), [departure(6)], true)[0].hurry);
         }
         function test_countdown() {
-            compare([0, 1, 59, 60, 125].map(Board.countdown).join(), "NOW,1m,59m,1h00,2h05");
+            compare([0, 1, 59, 60, 125].map(Board.countdown).join(), ",1m,59m,1h00,2h05");
         }
     }
 

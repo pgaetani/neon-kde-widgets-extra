@@ -20,6 +20,8 @@ from pathlib import Path
 
 seen = {}
 for ui in sorted(Path("build").glob("neon-*/contents/ui")):
+    if not Path(ui.parts[1]).exists():      # a widget that's gone
+        continue
     out = subprocess.run([sys.argv[1], "--json", "-", *sorted(ui.glob("*.qml"))], capture_output=True, text=True).stdout
     for file in json.loads(out)["files"]:
         path = Path(file["filename"])

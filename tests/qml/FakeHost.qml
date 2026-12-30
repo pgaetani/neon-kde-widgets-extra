@@ -9,6 +9,7 @@ QtObject {
     property string statusText: "LIVE"
     property string offlineText: ""
     property string spokenText: "Test"
+    readonly property string noSignal: "NO SIGNAL // " + offlineText
     property var metricInfo: []
     property var graphed: ({})
     property var metricData: ({})
@@ -42,6 +43,7 @@ QtObject {
                                           warn: false, crit: false, graph: null, sub: "", trend: "", trendColor: null,
                                           valueColor: null, digits: "", options: [], chart: null })
 
+    function say(code) { return code; }
     function metricInfoFor(key) { return metricInfo.find(m => m.key === key) || { key: key, label: key, short: key }; }
     function kindOf(key) { return metricInfoFor(key).kind || "bar"; }
     function isChart(key) { return kindOf(key) === "chart"; }

@@ -22,7 +22,7 @@ Item {
     readonly property real maximum: sensor?.maximum > 0 ? sensor.maximum : NaN
     // A sensor ID that doesn't exist stays "loading" forever, so give up after a while
     property bool timedOut: false
-    readonly property string problem: !isNaN(value) ? "" : timedOut ? "NO SENSOR" : "SCANNING…"
+    readonly property string problem: !isNaN(value) ? "" : timedOut ? i18n("NO SENSOR") : i18n("SCANNING…")
 
     visible: false
 

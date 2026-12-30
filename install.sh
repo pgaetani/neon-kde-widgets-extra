@@ -78,6 +78,24 @@ build() {
     # Only for widgets with a fixed list of metrics
     [ -e "$out/contents/ui/metrics.js" ] || rm "$out/contents/ui/configOrder.qml"
     find "$out" -name __pycache__ -prune -exec rm -r {} +
+    translate "$out" "$(plugin_id "$1")"
+}
+
+# Compile the translations into the package in $1, under the name Plasma expects for the ID
+# in $2. Without gettext the widgets are in English.
+translate() {
+    local po folder
+    if ! command -v msgfmt >/dev/null 2>&1; then
+        [ -n "${warned:-}" ] || echo "gettext is not installed, so the widgets will be in English." >&2
+        warned=1
+        return
+    fi
+    for po in po/*.po; do
+        [ -e "$po" ] || continue
+        folder="$1/contents/locale/$(basename "$po" .po)/LC_MESSAGES"
+        mkdir -p "$folder"
+        msgfmt -o "$folder/plasma_applet_$2.mo" "$po"
+    done
 }
 
 # Pack build/neon-<name> as dist/neon-<name>-<version>.plasmoid, a zip file. The same

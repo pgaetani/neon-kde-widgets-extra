@@ -6,7 +6,7 @@ import QtTest
 import NeonTest
 import "../../neon-pihole/contents/ui"
 
-Item {
+Root {
     id: root
 
     Component {

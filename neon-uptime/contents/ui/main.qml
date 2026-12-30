@@ -18,7 +18,7 @@ PlasmoidItem {
     compactRepresentation: UptimePanel { host: neon; monitor: shownServices }
     fullRepresentation: UptimeView { host: neon; monitor: shownServices }
     toolTipMainText: Plasmoid.title
-    toolTipSubText: neon.offlineText ? "NO SIGNAL // " + neon.offlineText
+    toolTipSubText: neon.offlineText ? neon.noSignal
                     : shownServices.list.map(s => s.name + "  " + shownServices.stateText(s)).join("\n")
     toolTipTextFormat: Text.PlainText
 
@@ -53,10 +53,10 @@ PlasmoidItem {
 
         // Unix time, for the ages on screen
         property double now: Date.now() / 1000
-        function ago(time) { return Uptime.duration(now - time) + " AGO"; }
+        function ago(time) { return i18nc("time since a check, such as 5M", "%1 AGO", Uptime.duration(now - time)); }
         function stateText(s) {
-            return s.up === undefined ? "CHECKING…" : s.up === null ? s.error
-                 : s.up ? "UP" + (s.ms === null ? "" : "  " + Uptime.responseTime(s.ms)) : "DOWN  " + s.error;
+            return s.up === undefined ? i18n("CHECKING…") : s.up === null ? neon.say(s.error)
+                 : s.up ? i18nc("a service", "UP") + (s.ms === null ? "" : "  " + Uptime.responseTime(s.ms)) : i18nc("a service", "DOWN") + "  " + neon.say(s.error);
         }
     }
     Timer {
@@ -72,13 +72,13 @@ PlasmoidItem {
         widget: root
         title: "NET.UPTIME"
         // A failure only takes over when there are no results to show
-        offlineText: shownServices.wanted.length === 0 ? "NOT CONFIGURED" : shownServices.checkedAny ? "" : source.problem
-        statusText: offlineText ? "" : !shownServices.checkedAny ? "CHECKING…"
-                    : source.problem ? source.problem
-                    : shownServices.noNetwork ? "NO NETWORK"
-                    : !source.historyWorks ? "HISTORY NOT SAVED"
-                    : shownServices.down.length > 0 ? shownServices.down.length + " DOWN"
-                    : shownServices.upCount + "/" + shownServices.list.length + " UP"
+        offlineText: say(shownServices.wanted.length === 0 ? "NOT_CONFIGURED" : shownServices.checkedAny ? "" : source.problem)
+        statusText: offlineText ? "" : !shownServices.checkedAny ? i18n("CHECKING…")
+                    : source.problem ? say(source.problem)
+                    : shownServices.noNetwork ? say("NO_NETWORK")
+                    : !source.historyWorks ? i18n("HISTORY NOT SAVED")
+                    : shownServices.down.length > 0 ? i18nc("number of services", "%1 DOWN", shownServices.down.length)
+                    : i18nc("number of services", "%1/%2 UP", shownServices.upCount, shownServices.list.length)
     }
 
     UptimeSource {

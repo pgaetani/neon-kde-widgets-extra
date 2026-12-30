@@ -7,15 +7,10 @@ import org.kde.kirigami as Kirigami
 import "../../build/neon-pihole/contents/ui/metrics.js" as Metrics
 
 // The settings pages, from the assembled widgets in build/ (tests/run.sh makes them)
-Item {
+Root {
     id: root
     width: 700
     height: 700
-
-    // Plasma provides these to every widget; files loaded from here find them in this one
-    function i18n(text, ...values) { return values.reduce((t, v, i) => t.replace("%" + (i + 1), v), text); }
-    function i18nc(context, text, ...values) { return i18n(text, ...values); }
-    function i18np(one, many, n, ...values) { return i18n(n === 1 ? one : many, n, ...values); }
 
     Component { id: loading; Loader { anchors.fill: parent } }
 

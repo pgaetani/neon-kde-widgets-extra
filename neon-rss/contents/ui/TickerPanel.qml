@@ -45,7 +45,7 @@ MouseArea {
         visible: !compact.showStrip
         anchors.centerIn: parent
         label: "RSS"
-        valueText: compact.host.offlineText ? "NO SIGNAL" : compact.source.count || "…"
+        valueText: compact.host.offlineText ? i18n("NO SIGNAL") : compact.source.count || "…"
         warn: compact.host.offlineText !== ""
         primary: compact.host.primary; accent: compact.host.accent; warning: compact.host.warning
         fontFamily: compact.host.fontFamily

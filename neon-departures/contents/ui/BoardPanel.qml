@@ -42,7 +42,7 @@ MouseArea {
         CompactStat {
             visible: compact.next.length === 0
             label: "DEP"
-            valueText: compact.offline ? "NO SIGNAL" : compact.board.waiting ? "…" : "--"
+            valueText: compact.offline ? i18n("NO SIGNAL") : compact.board.waiting ? "…" : "--"
             warn: compact.offline
             primary: compact.host.primary; accent: compact.host.accent; warning: compact.host.warning
             fontFamily: compact.host.fontFamily
@@ -54,7 +54,7 @@ MouseArea {
                 required property int index
                 readonly property var d: compact.next[index] ?? null
                 label: d?.line ?? ""
-                valueText: d ? Board.countdown(d.minutes) : ""
+                valueText: d ? Board.countdown(d.minutes) || i18nc("a departure, max 5 letters", "NOW") : ""
                 warn: d?.hurry ?? false
                 primary: compact.host.primary; accent: compact.host.accent; warning: compact.host.warning
                 fontFamily: compact.host.fontFamily; pixelSize: compact.pixelSize; room: compact.room

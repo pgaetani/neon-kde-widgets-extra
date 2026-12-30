@@ -101,7 +101,7 @@ NeonConfigPage {
         QQC2.ComboBox {
             Kirigami.FormData.label: i18n("Country or region:")
             Layout.fillWidth: true
-            model: Leagues.REGIONS.map(r => r.name)
+            model: Leagues.REGIONS.map(r => i18n(r.name))
             currentIndex: page.region
             onActivated: index => {
                 page.chooseLeague(Leagues.REGIONS[index].leagues[0][0]);
